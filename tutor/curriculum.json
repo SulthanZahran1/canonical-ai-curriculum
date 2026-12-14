@@ -1,0 +1,88 @@
+{
+  "name": "canonical-ai-curriculum",
+  "target_level": 4,
+  "modules": [
+    {
+      "id": "systems-tail",
+      "title": "Systems: Tail Latency and Fan-Out",
+      "path": "curriculum/01-systems.md",
+      "anchor": "the-mechanism",
+      "lab": "labs/01-tail-latency",
+      "lab_command": "make lab-01",
+      "primary_source": "Google, The Tail at Scale (CACM 2013) + MIT 6.5840",
+      "skills": [
+        "nearest-rank percentiles (p50, p95, p99)",
+        "fan-out tail amplification 1 - (1 - p)^N",
+        "timeouts, retries with jitter, and load shedding",
+        "hedged requests and overload trade-offs"
+      ],
+      "prereqs": []
+    },
+    {
+      "id": "inference-kv",
+      "title": "Inference: KV Cache and Memory Rooflines",
+      "path": "curriculum/02-inference.md",
+      "anchor": "the-mechanism",
+      "lab": "labs/02-kv-cache",
+      "lab_command": "make lab-02",
+      "primary_source": "Google/JAX How To Scale Your Model (Parts 1, 7, 8, 12) + vLLM/PagedAttention",
+      "skills": [
+        "prefill compute-bound vs decode bandwidth-bound phases",
+        "KV cache byte sizing and linear sequence scaling",
+        "max batch sizing under an HBM budget",
+        "PagedAttention, continuous batching, and prefill/decode disaggregation"
+      ],
+      "prereqs": [
+        "systems-tail"
+      ]
+    },
+    {
+      "id": "research-tokenizer",
+      "title": "Research: BPE Tokenization and From-Scratch LM Mechanics",
+      "path": "curriculum/03-research.md",
+      "anchor": "the-mechanism",
+      "lab": "labs/03-tokenizer",
+      "lab_command": "make lab-03",
+      "primary_source": "Stanford CS336 (Spring 2026) + Karpathy Zero to Hero",
+      "skills": [
+        "character/byte-level BPE merge training with deterministic tie-breaking",
+        "ordered merge encoding and exact round-trip decoding",
+        "vocabulary size vs sequence length and embedding memory trade-offs",
+        "distributed training parallelism and activation recomputation"
+      ],
+      "prereqs": []
+    },
+    {
+      "id": "engineering-retrieval",
+      "title": "AI Engineering: BM25 Retrieval and Offline Evaluation",
+      "path": "curriculum/04-ai-engineering.md",
+      "anchor": "the-mechanism",
+      "lab": "labs/04-retrieval-eval",
+      "lab_command": "make lab-04",
+      "primary_source": "Manning et al. Introduction to Information Retrieval + Chip Huyen AI Engineering",
+      "skills": [
+        "BM25 term frequency saturation and document length normalization",
+        "separating retrieval failures from generation failures",
+        "computing Recall@k, MRR, and nDCG@k on labeled query sets",
+        "contextual retrieval and workflow vs agent selection"
+      ],
+      "prereqs": []
+    },
+    {
+      "id": "math-gradients",
+      "title": "Math: Backpropagation and Finite-Difference Gradient Checking",
+      "path": "curriculum/05-math.md",
+      "anchor": "the-mechanism",
+      "lab": "labs/05-gradient-check",
+      "lab_command": "make lab-05",
+      "primary_source": "Parr and Howard Matrix Calculus + Mathematics for Machine Learning",
+      "skills": [
+        "chain rule through linear layers and tanh nonlinearities",
+        "central finite-difference numerical differentiation",
+        "relative error checking and zero-gradient edge cases",
+        "four-part primary paper breakdown"
+      ],
+      "prereqs": []
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Canonical AI Curriculum - 14-Slide Deck</title>
+  <meta name="description" content="Five pillars. Five labs. One Socratic tutor. A primary-source path through production AI systems." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="deck-shell" id="deckShell" data-theme="light">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span>canonical-ai-curriculum</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="section-track" id="sectionTrack">01 / Cover</span>
+        <button class="chrome-btn" id="btnOverview" type="button" aria-pressed="false">Grid (G)</button>
+        <button class="chrome-btn" id="btnNotes" type="button" aria-pressed="false">Notes (N)</button>
+        <button class="chrome-btn" id="btnFull" type="button">Fullscreen (F)</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage" aria-live="polite">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide is-active" data-theme="light" data-section="01 / Cover" data-title="The Canonical AI Curriculum">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">PRIMARY-SOURCE LEARNING REPOSITORY</span>
+            <h1 class="cover-title">The Canonical AI Curriculum</h1>
+            <p class="cover-sub">Five pillars. Five labs. One tutor.</p>
+          </div>
+          <p class="cover-lead">
+            A free path through the distributed systems, GPU inference, model training, retrieval engineering,
+            and math that production AI teams actually use. Everything runs locally in Python 3.11 with no GPU required.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: THE PROBLEM -->
+      <section class="slide" data-theme="light" data-section="02 / The Problem" data-title="Summaries Build Vocabulary; Systems Build Instincts">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">THE PROBLEM</span>
+            <h2 class="slide-title">Summaries build vocabulary. Systems build instincts.</h2>
+            <p class="slide-sub">
+              A 3.8-hour condensed video track is not the same product as the primary university courses and codebases behind production AI.
+            </p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-cell">
+              <span class="stat-num accent">120-200 hrs</span>
+              <span class="stat-label"><strong>MIT 6.5840</strong> Distributed Systems, including five Go labs from MapReduce to sharded KV Raft.</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-num">~100 hrs</span>
+              <span class="stat-label"><strong>CMU 15-445</strong> Database Systems, including buffer pool, B+tree, and concurrency control in BusTub.</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-num">19 + 5</span>
+              <span class="stat-label"><strong>Stanford CS336</strong>: 19 lectures and 5 minimal-scaffolding assignments from tokenizer to alignment.</span>
+            </div>
+          </div>
+          <p class="caption-line">Tuition for the core primary-source spine is $0. The real cost is doing the work.</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: THE RULE -->
+      <section class="slide" data-theme="dark" data-section="03 / The Rule" data-title="One Source, One Build, One Teach-Back">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">THE OPERATING RULE</span>
+            <h2 class="slide-title">Read one primary source. Build one mechanism. Explain it back.</h2>
+          </div>
+          <div class="step-strip">
+            <div class="step-col">
+              <span class="rule-num">01</span>
+              <h3>One primary source</h3>
+              <p>Open one lecture, chapter, or paper instead of ten summary threads. Write down the authors' exact assumptions.</p>
+            </div>
+            <div class="step-col">
+              <span class="rule-num">02</span>
+              <h3>One build</h3>
+              <p>Implement the core mechanism in minimal Python, break one assumption on purpose, and verify the invariant with tests.</p>
+            </div>
+            <div class="step-col">
+              <span class="rule-num">03</span>
+              <h3>One teach-back</h3>
+              <p>Close your notes and defend the mechanism against Socratic follow-up questions. Reading about Raft is not Raft.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: THE MAP -->
+      <section class="slide" data-theme="light" data-section="04 / The Map" data-title="Five Pillars Stacked Vertically">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">THE MAP</span>
+            <h2 class="slide-title">Five pillars, one pillar at a time</h2>
+          </div>
+          <ol class="rule-list">
+            <li>
+              <span class="rule-num">01</span>
+              <span class="rule-name">Systems</span>
+              <span class="rule-desc">Distributed systems, storage engines, databases, and site reliability engineering (SRE).</span>
+            </li>
+            <li>
+              <span class="rule-num">02</span>
+              <span class="rule-name">Inference</span>
+              <span class="rule-desc">GPU memory rooflines, key-value (KV) cache sizing, PagedAttention, and continuous batching.</span>
+            </li>
+            <li>
+              <span class="rule-num">03</span>
+              <span class="rule-name">Research</span>
+              <span class="rule-desc">Tokenizers, transformers from scratch, distributed parallelism, scaling laws, and post-training.</span>
+            </li>
+            <li>
+              <span class="rule-num">04</span>
+              <span class="rule-name">AI engineering</span>
+              <span class="rule-desc">Retrieval-augmented generation (RAG), BM25, offline evals, context engineering, and agents.</span>
+            </li>
+            <li>
+              <span class="rule-num">05</span>
+              <span class="rule-name">Math</span>
+              <span class="rule-desc">Linear algebra, probability, matrix calculus, backpropagation checks, and paper reading.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: SYSTEMS -->
+      <section class="slide" data-theme="light" data-section="05 / Pillar 1" data-title="Systems: Tail Latency">
+        <div class="slide-inner split">
+          <div class="header-block">
+            <span class="kicker">PILLAR 1 · SYSTEMS</span>
+            <h2 class="slide-title">MIT 6.5840 + CMU 15-445</h2>
+            <ul class="clean-list">
+              <li><strong>Sources:</strong> MIT 6.5840 Go labs, CMU 15-445 BusTub, DDIA 2nd ed., Google SRE, Amazon Builders' Library, and <em>The Tail at Scale</em>.</li>
+              <li><strong>Core failure:</strong> Waiting on <code>N</code> independent shards amplifies a 1% slow tail into <code>1 - 0.99^N</code> slow requests.</li>
+              <li><strong>Lab 01:</strong> <code>make lab-01</code> simulates 1, 10, and 100 shards with nearest-rank percentiles.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="panel-label">LAB 01 TRACE (base=10ms, tail=500ms, p=1%)</span>
+            <table class="data-table">
+              <thead>
+                <tr><th>Shards</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td class="num">11.0 ms</td><td class="num">11.9 ms</td><td class="num">538.2 ms</td></tr>
+                <tr><td>10</td><td class="num">11.9 ms</td><td class="num">550.2 ms</td><td class="num">590.2 ms</td></tr>
+                <tr class="highlight"><td>100</td><td class="num">534.0 ms</td><td class="num">595.5 ms</td><td class="num">599.0 ms</td></tr>
+              </tbody>
+            </table>
+            <p class="caption-line">At 100 shards, 63.4% of requests hit a slow shard.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: INFERENCE -->
+      <section class="slide" data-theme="light" data-section="06 / Pillar 2" data-title="Inference: KV Cache">
+        <div class="slide-inner split">
+          <div class="header-block">
+            <span class="kicker">PILLAR 2 · INFERENCE</span>
+            <h2 class="slide-title">Prefill is compute-bound. Decode is bandwidth-bound.</h2>
+            <ul class="clean-list">
+              <li><strong>Sources:</strong> JAX <em>How To Scale Your Model</em> (Parts 1, 7, 8, 12), MIT 6.5940, GPU MODE, vLLM, Sarathi-Serve, SGLang, and DistServe.</li>
+              <li><strong>Bottleneck:</strong> Decode streams all weights per token; KV cache memory caps batch size.</li>
+              <li><strong>Lab 02:</strong> <code>make lab-02</code> sizes a Llama-3-8B-like KV cache and H100 roofline floor.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="panel-label">LAB 02 TRACE (32L, 8 KV heads, 128 dim, 8192 ctx, fp16)</span>
+            <table class="data-table">
+              <thead>
+                <tr><th>Batch</th><th class="num">KV Cache</th><th class="num">H100 Roofline</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td class="num">1.00 GiB</td><td class="num">4.78 ms/step</td></tr>
+                <tr><td>8</td><td class="num">8.00 GiB</td><td class="num">16 GB / 3.35 TB/s</td></tr>
+                <tr class="highlight"><td>32</td><td class="num">32.00 GiB</td><td class="num">209.4 tok/s max</td></tr>
+              </tbody>
+            </table>
+            <p class="caption-line">Memory scales linearly with sequence length and batch size.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: RESEARCH -->
+      <section class="slide" data-theme="light" data-section="07 / Pillar 3" data-title="Research: BPE Tokenizer">
+        <div class="slide-inner split">
+          <div class="header-block">
+            <span class="kicker">PILLAR 3 · RESEARCH</span>
+            <h2 class="slide-title">CS336: tokenizer to transformer to scaling</h2>
+            <ul class="clean-list">
+              <li><strong>Sources:</strong> Stanford CS336 (Spring 2026), Hugging Face <em>Ultra-Scale Playbook</em>, CMU 10-414, TinyTorch, Karpathy Zero to Hero, and Llama 3.</li>
+              <li><strong>Pipeline:</strong> Raw text -> BPE merges -> token IDs -> transformer blocks -> distributed scaling.</li>
+              <li><strong>Lab 03:</strong> <code>make lab-03</code> trains a deterministic character-level byte-pair encoding (BPE) tokenizer.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="panel-label">LAB 03 MECHANISM</span>
+            <pre class="code-block">train_bpe(text, vocab_size)
+  1. Count adjacent token pairs
+  2. Pick highest count (tie -> lexicographic)
+  3. Merge pair into new symbol; repeat
+
+encode(text, merges) -> replay in learned order
+decode(tokens)       -> exact round-trip string</pre>
+            <p class="caption-line">Built-in corpus: 281 chars compress to 200 tokens with 15 merges and exact round-trip.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: AI ENGINEERING -->
+      <section class="slide" data-theme="light" data-section="08 / Pillar 4" data-title="AI Engineering: BM25 and nDCG">
+        <div class="slide-inner split">
+          <div class="header-block">
+            <span class="kicker">PILLAR 4 · AI ENGINEERING</span>
+            <h2 class="slide-title">Retrieval is an evaluation problem first</h2>
+            <ul class="clean-list">
+              <li><strong>Sources:</strong> Manning et al. <em>Introduction to Information Retrieval</em>, Chip Huyen <em>AI Engineering</em>, Anthropic agent and contextual retrieval guides, and Hugging Face Learn.</li>
+              <li><strong>Discipline:</strong> Lock down Recall@k, MRR, and nDCG@k before swapping models or prompts.</li>
+              <li><strong>Lab 04:</strong> <code>make lab-04</code> benchmarks BM25 against naive keyword counting on 5 labeled queries.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="panel-label">LAB 04 TRACE (5 LABELED QUERIES, 6 DOCS)</span>
+            <table class="data-table">
+              <thead>
+                <tr><th>Retriever</th><th class="num">Recall@2</th><th class="num">MRR</th><th class="num">nDCG@3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Keyword count</td><td class="num">1.000</td><td class="num">0.600</td><td class="num">0.705</td></tr>
+                <tr class="highlight"><td>BM25 (k1=1.5)</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+              </tbody>
+            </table>
+            <p class="caption-line">IDF weighting and length normalization stop long noisy docs from winning.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: MATH -->
+      <section class="slide" data-theme="light" data-section="09 / Pillar 5" data-title="Math: Gradient Check">
+        <div class="slide-inner split">
+          <div class="header-block">
+            <span class="kicker">PILLAR 5 · MATH</span>
+            <h2 class="slide-title">Matrix calculus and probability, verified in code</h2>
+            <ul class="clean-list">
+              <li><strong>Sources:</strong> Parr and Howard <em>Matrix Calculus</em>, <em>Mathematics for Machine Learning</em>, MIT 6.042J, Harvard Stat 110, and Murphy <em>Probabilistic ML</em>.</li>
+              <li><strong>Invariant:</strong> Never trust a hand-written backward pass until central finite differences agree.</li>
+              <li><strong>Lab 05:</strong> <code>make lab-05</code> checks every derivative in a two-layer <code>tanh</code> MLP.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="panel-label">LAB 05 TRACE (eps = 1e-5)</span>
+            <pre class="code-block">numerical = (L(theta + eps) - L(theta - eps)) / (2 * eps)
+rel_error = |ana - num| / max(|ana|, |num|, 1e-12)
+
+Max relative error: 3.833e-11  (threshold &lt; 1e-6)
+Loss before step:   0.231681
+Loss after step:    0.141894</pre>
+            <p class="caption-line">Zero gradients on a zero target return 0.0 error without dividing by zero.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: THE SOCRATIC LOOP -->
+      <section class="slide" data-theme="dark" data-section="10 / The Tutor" data-title="The Socratic Loop">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">THE SOCRATIC LOOP</span>
+            <h2 class="slide-title">Strict checks instead of passive reading</h2>
+            <p class="slide-sub">Adapted from the Socratic Tutor skill (MIT, Jane Street) and wired into <code>tutor/tutor.py</code>.</p>
+          </div>
+          <div class="loop-flow">
+            <div class="loop-node">
+              <span class="rule-num">01</span>
+              <strong>Diagnostic</strong>
+              <span>Five questions across the pillars. No teaching during placement.</span>
+            </div>
+            <div class="loop-node">
+              <span class="rule-num">02</span>
+              <strong>One question</strong>
+              <span>Stop after the question mark. Wrong answers get a narrower question.</span>
+            </div>
+            <div class="loop-node">
+              <span class="rule-num">03</span>
+              <strong>Evidence</strong>
+              <span>2+ independent checks, at least one unprompted, plus lab verification.</span>
+            </div>
+            <div class="loop-node">
+              <span class="rule-num">04</span>
+              <strong>Level 0-5</strong>
+              <span>Logged in local JSON with ASCII bar map and zero flattery.</span>
+            </div>
+            <div class="loop-node">
+              <span class="rule-num">05</span>
+              <strong>Spaced review</strong>
+              <span>Re-test in 7 days (level &lt;4) or 21 days (4+). Drop level on a miss.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: A WEEK -->
+      <section class="slide" data-theme="light" data-section="11 / Cadence" data-title="A Week: 6 to 8 Hours">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">WEEKLY CADENCE</span>
+            <h2 class="slide-title">One pillar, 6 to 8 focused hours a week</h2>
+            <p class="slide-sub">Twelve weeks takes one pillar from first reading through a real capstone build.</p>
+          </div>
+          <ol class="rule-list">
+            <li><span class="rule-num">2 hrs</span><span class="rule-name">Read</span><span class="rule-desc">Work through one primary lecture, chapter, or paper with pen and paper.</span></li>
+            <li><span class="rule-num">3 hrs</span><span class="rule-name">Build</span><span class="rule-desc">Implement or extend the mechanism in code and make the unit tests pass.</span></li>
+            <li><span class="rule-num">1 hr</span><span class="rule-name">Predict</span><span class="rule-desc">Change one parameter, predict the outcome first, then verify with the trace.</span></li>
+            <li><span class="rule-num">1 hr</span><span class="rule-name">Explain</span><span class="rule-desc">Run <code>make tutor</code>, answer without notes, and log concrete evidence.</span></li>
+            <li><span class="rule-num">0.5 hr</span><span class="rule-name">Review</span><span class="rule-desc">Run <code>python3 tutor/tutor.py review</code> on an earlier module at level 2+.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: WHAT DONE MEANS -->
+      <section class="slide" data-theme="light" data-section="12 / Mastery" data-title="What Done Means">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">COMPLETION CRITERIA</span>
+            <h2 class="slide-title">Observable proof for every pillar</h2>
+          </div>
+          <div class="grid-2x2">
+            <div class="grid-2x2-cell">
+              <span class="rule-num">01</span>
+              <h3>Level 4/5 in the tutor</h3>
+              <p>Independent recall across two or more checks, plus passing a 21-day spaced review.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <span class="rule-num">02</span>
+              <h3>A runnable lab</h3>
+              <p>Unit tests green, trace output verified, and ability to break and repair one invariant.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <span class="rule-num">03</span>
+              <h3>A clean teach-back</h3>
+              <p>Explain the mechanism and one failure mode clearly enough for a teammate to follow.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <span class="rule-num">04</span>
+              <h3>One real capstone</h3>
+              <p>MIT 6.5840 Raft, CMU BusTub, Stanford CS336 A1, HF Agents capstone, or a paper reimplementation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: WHAT THIS IS NOT -->
+      <section class="slide" data-theme="light" data-section="13 / Limits" data-title="What This Is Not">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">HONEST LIMITS</span>
+            <h2 class="slide-title">What this repository is not</h2>
+          </div>
+          <div class="grid-2x2">
+            <div class="grid-2x2-cell">
+              <h3>Not a bootcamp</h3>
+              <p>The full five-pillar spine takes 12 to 18 months of steady engineering work. Pick one pillar first.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <h3>Not a course replacement</h3>
+              <p>The five Python labs isolate one mechanism each. The real depth lives in MIT, CMU, and Stanford assignments.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <h3>No GPU required</h3>
+              <p>Every lab, test, and tutor command runs on a plain laptop CPU with Python 3.11 and zero external packages.</p>
+            </div>
+            <div class="grid-2x2-cell">
+              <h3>No certificate</h3>
+              <p>There are no badges or completion PDFs. Passing code, benchmarks, and clear explanations are the credential.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: START -->
+      <section class="slide" data-theme="dark" data-section="14 / Start" data-title="Start Now">
+        <div class="slide-inner">
+          <div class="header-block">
+            <span class="kicker">START HERE</span>
+            <h2 class="slide-title">Clone, run the tests, start one pillar</h2>
+          </div>
+          <div class="panel">
+            <span class="panel-label">TERMINAL</span>
+            <pre class="code-block">git clone https://github.com/SulthanZahran1/canonical-ai-curriculum.git
+cd canonical-ai-curriculum
+make test
+make tutor</pre>
+          </div>
+          <div>
+            <a class="url-line" href="https://labs.zahranm.dev/curriculum/" target="_blank" rel="noopener">labs.zahranm.dev/curriculum/</a>
+          </div>
+          <p class="caption-line">Built from primary sources. All linked courses, books, and papers belong to their authors.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footbar">
+      <div class="foot-left">
+        <span class="slide-counter" id="slideCounter">1 / 14</span>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="hint-keys">Left / Right / Space · Home / End · N notes · G grid</span>
+      </div>
+      <div class="nav-controls">
+        <button class="chrome-btn" id="btnPrev" type="button">Prev</button>
+        <button class="chrome-btn chrome-btn-primary" id="btnNext" type="button">Next</button>
+      </div>
+    </footer>
+
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+      <div class="drawer-head">
+        <h3 style="font-size:15px;">Speaker Notes</h3>
+        <button class="chrome-btn" id="btnCloseNotes" type="button">Close</button>
+      </div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+
+    <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide overview grid">
+      <div class="drawer-head" style="max-width:1120px; width:100%; margin:0 auto;">
+        <h2 style="font-size:20px;">All 14 Slides</h2>
+        <button class="chrome-btn" id="btnCloseOverview" type="button">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

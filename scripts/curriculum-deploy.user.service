@@ -1,0 +1,8 @@
+[Unit]
+Description=Deploy canonical-ai-curriculum site and deck to labs.zahranm.dev
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/dev/hosted_projects/scripts/deploy-curriculum-site.sh --once

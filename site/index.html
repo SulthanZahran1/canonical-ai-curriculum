@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Canonical AI Curriculum</title>
+  <meta name="description" content="Five pillars. Five labs. One Socratic tutor. A free, primary-source path through production AI systems." />
+  <meta property="og:title" content="The Canonical AI Curriculum" />
+  <meta property="og:description" content="Five pillars. Five labs. One Socratic tutor. A free, primary-source path through production AI systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://labs.zahranm.dev/curriculum/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+  <link rel="stylesheet" href="./site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="./assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#pillars">Pillars</a>
+        <a href="#labs">Labs</a>
+        <a href="./deck/">Deck</a>
+        <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">FREE PRIMARY-SOURCE LEARNING REPOSITORY</p>
+        <h1>The Canonical AI Curriculum</h1>
+        <p class="tagline">Five pillars. Five labs. One Socratic tutor.</p>
+        <p class="lead">
+          A free, primary-source path through the systems, inference, training, engineering, and math
+          that production AI teams actually use. Read the source, build the mechanism, explain it back.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/SulthanZahran1/canonical-ai-curriculum">Read the curriculum</a>
+          <a class="btn" href="./deck/">Open the deck</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Five pillars</h2>
+          <p class="section-note">Pick one pillar first</p>
+        </div>
+        <ol class="row-list">
+          <li>
+            <span class="row-num">01</span>
+            <span class="row-title">Systems</span>
+            <span class="row-desc">Distributed systems, storage engines, databases, and site reliability engineering (SRE) from MIT 6.5840, CMU 15-445, and production papers.</span>
+          </li>
+          <li>
+            <span class="row-num">02</span>
+            <span class="row-title">Inference</span>
+            <span class="row-desc">GPU memory rooflines, key-value (KV) cache capacity, PagedAttention, and continuous batching from the JAX Scaling Book and serving papers.</span>
+          </li>
+          <li>
+            <span class="row-num">03</span>
+            <span class="row-title">Research</span>
+            <span class="row-desc">Language model pretraining, tokenization, distributed parallelism, and post-training from Stanford CS336 and the Ultra-Scale Playbook.</span>
+          </li>
+          <li>
+            <span class="row-num">04</span>
+            <span class="row-title">AI engineering</span>
+            <span class="row-desc">Retrieval-augmented generation (RAG), BM25 ranking, offline evaluation, context engineering, and tool-using agents.</span>
+          </li>
+          <li>
+            <span class="row-num">05</span>
+            <span class="row-title">Math</span>
+            <span class="row-desc">Linear algebra, probability, and matrix calculus applied directly to backpropagation checks and primary paper reading.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p class="section-note">6 to 8 hours per week</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="row-num">01</span>
+            <h3>Read one source</h3>
+            <p>Open one university lecture, textbook chapter, or engineering paper instead of skimming summaries.</p>
+          </article>
+          <article class="step-card">
+            <span class="row-num">02</span>
+            <h3>Build the mechanism</h3>
+            <p>Implement the core invariant in pure Python, pass the unit tests, and run the trace table.</p>
+          </article>
+          <article class="step-card">
+            <span class="row-num">03</span>
+            <h3>Explain it back</h3>
+            <p>Run the Socratic tutor CLI. Answer one question at a time without notes until your reasoning holds.</p>
+          </article>
+          <article class="step-card">
+            <span class="row-num">04</span>
+            <h3>Spaced review</h3>
+            <p>Log verified levels from 0 to 5 and re-test 7 or 21 days later. Drop the level if you miss.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="labs">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The labs</h2>
+          <p class="section-note">Python 3.11 standard library only</p>
+        </div>
+        <ul class="lab-rows">
+          <li>
+            <span class="lab-name">01-tail-latency</span>
+            <span class="lab-summary">Fan-out shard simulator comparing p50, p95, and p99 latency across 1, 10, and 100 shards.</span>
+            <code class="lab-cmd">make lab-01</code>
+          </li>
+          <li>
+            <span class="lab-name">02-kv-cache</span>
+            <span class="lab-summary">Llama-3-8B-like KV cache memory sizing and H100 memory-bandwidth decode roofline calculator.</span>
+            <code class="lab-cmd">make lab-02</code>
+          </li>
+          <li>
+            <span class="lab-name">03-tokenizer</span>
+            <span class="lab-summary">Deterministic character-level byte-pair encoding (BPE) trainer, encoder, and round-trip decoder.</span>
+            <code class="lab-cmd">make lab-03</code>
+          </li>
+          <li>
+            <span class="lab-name">04-retrieval-eval</span>
+            <span class="lab-summary">BM25 lexical ranker benchmarked against keyword counts with Recall@k, MRR, and nDCG@k.</span>
+            <code class="lab-cmd">make lab-04</code>
+          </li>
+          <li>
+            <span class="lab-name">05-gradient-check</span>
+            <span class="lab-summary">Hand-written two-layer tanh MLP backpropagation verified by central finite differences to 1e-6.</span>
+            <code class="lab-cmd">make lab-05</code>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="requirements">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What you need</h2>
+          <p class="section-note">Zero external dependencies</p>
+        </div>
+        <div class="req-grid">
+          <div class="req-item">
+            <strong>Python 3.11+</strong>
+            <span>Standard library only. No numpy, no PyTorch, no virtual environment required for the repo labs.</span>
+          </div>
+          <div class="req-item">
+            <strong>git</strong>
+            <span>Clone the repository and track your own notes, tests, and capstone work.</span>
+          </div>
+          <div class="req-item">
+            <strong>A terminal</strong>
+            <span>Run unit tests, lab traces, and the local Socratic tutor CLI.</span>
+          </div>
+          <div class="req-item">
+            <strong>No GPU</strong>
+            <span>Every lab and test runs locally on a standard laptop CPU in under a second.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum">GitHub</a>
+        <a href="./deck/">Deck</a>
+        <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum/blob/main/curriculum/07-sources.md">Sources</a>
+      </div>
+      <span>Built from primary sources. Linked material belongs to its authors.</span>
+    </div>
+  </footer>
+</body>
+</html>
