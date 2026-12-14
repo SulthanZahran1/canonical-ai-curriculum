@@ -19,7 +19,7 @@
   const btnFull = document.getElementById("btnFull");
 
   const speakerNotes = [
-    "Introduce the repository in one breath: five pillars of production AI systems, five small Python labs with zero external dependencies, and a strict Socratic tutor to check understanding.",
+    "Introduce the repository in one breath: five pillars of production AI systems, twenty focused lessons, five small Python labs with zero external dependencies, and a strict Socratic tutor to check understanding.",
     "Contrast short summary videos with real primary sources. A 3.8-hour video track gives you vocabulary, whereas MIT 6.5840 (120 to 200 hours), CMU 15-445 (100 hours), and Stanford CS336 (19 lectures, 5 assignments) build instincts you keep under production load.",
     "State the operating rule: read one primary source, build one mechanism, and explain it back without notes. Keep the loop tight so reading never outruns verification.",
     "Show all five pillars in one vertical stack and stress the warning from orientation: pick one pillar first instead of trying to study all five at once.",

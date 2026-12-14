@@ -234,6 +234,23 @@ h2 {
   font-size: 15px;
 }
 
+/* --- Lesson Band --- */
+
+.lesson-band h2 {
+  margin-bottom: 14px;
+}
+
+.lesson-band .lead {
+  margin-bottom: 14px;
+}
+
+.lesson-summary {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
 /* --- Four Steps Grid --- */
 
 .steps-grid {

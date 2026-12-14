@@ -1,6 +1,6 @@
 # Speaker notes (14 slides)
 
-1. **Cover:** Introduce the repository plainly: five pillars of production AI systems, five small Python labs that need no GPU and no external packages, and a strict Socratic tutor. Emphasize that it is built for software engineers who already write code but have not worked on production AI infrastructure yet.
+1. **Cover:** Introduce the repository plainly: five pillars of production AI systems, twenty focused lessons, five small Python labs that need no GPU and no external packages, and a strict Socratic tutor. Emphasize that it is built for software engineers who already write code but have not worked on production AI infrastructure yet.
 
 2. **The problem:** Contrast condensed video summaries with primary university courses. A 3.8-hour summary track gives you vocabulary for meetings, while MIT 6.5840 (120 to 200 hours, five Go labs), CMU 15-445 (around 100 hours with BusTub), and Stanford CS336 (19 lectures, five minimal-scaffolding assignments) build instincts you keep when production breaks.
 
