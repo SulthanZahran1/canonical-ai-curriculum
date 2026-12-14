@@ -9,6 +9,9 @@
   <meta property="og:description" content="Five pillars. Twenty lessons. Five labs. One Socratic tutor. A free, primary-source path through production AI systems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://labs.zahranm.dev/curriculum/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
   <link rel="stylesheet" href="./site.css" />
 </head>
@@ -32,16 +35,17 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <p class="kicker">FREE PRIMARY-SOURCE LEARNING REPOSITORY</p>
+        <p class="kicker">Free primary-source repository</p>
         <h1>The Canonical AI Curriculum</h1>
         <p class="tagline">Five pillars. Twenty lessons. Five labs. One Socratic tutor.</p>
         <p class="lead">
-          A free, primary-source path through the systems, inference, training, engineering, and math
-          that production AI teams actually use. Read the source, build the mechanism, explain it back.
+          A free, primary-source curriculum for working software engineers building production AI systems.
+          Read the source, build the mechanism in Python, and explain it back.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/SulthanZahran1/canonical-ai-curriculum">Read the curriculum</a>
           <a class="btn" href="./deck/">Open the deck</a>
+          <a class="text-link" href="#film">Watch the film</a>
         </div>
       </div>
     </section>
@@ -85,16 +89,35 @@
     <section class="section" id="lessons">
       <div class="wrap">
         <div class="lesson-band">
-          <p class="kicker">FOUR-LESSON SEQUENCES</p>
+          <p class="kicker">Next step · four lessons per pillar</p>
           <h2>Twenty lessons</h2>
           <p class="lead">
-            Each pillar breaks down into four focused lessons so you always know the next primary reading,
-            the exact mechanism to derive or build, and the checks that prove you own it.
+            Pick one pillar and work through its four lessons in order. Each lesson names the primary reading,
+            the exact mechanism to derive or build, and the checks that verify recall.
           </p>
-          <p class="lesson-summary">Four lessons per pillar. One reading, one mechanism, one exercise, five Socratic checks.</p>
+          <p class="lesson-summary">One reading · one mechanism · one exercise · five Socratic checks</p>
           <div class="cta-row">
-            <a class="btn" href="https://github.com/SulthanZahran1/canonical-ai-curriculum/blob/main/curriculum/lessons/README.md">Browse the 20-lesson index</a>
+            <a class="btn btn-primary" href="https://github.com/SulthanZahran1/canonical-ai-curriculum/blob/main/curriculum/lessons/README.md">Browse the 20-lesson index</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="film">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The film</h2>
+          <p class="section-note">27 seconds · no voiceover</p>
+        </div>
+        <div class="video-shell">
+          <video controls preload="metadata" playsinline poster="./film-poster.jpg">
+            <source src="./film.mp4" type="video/mp4" />
+            Your browser does not support HTML video. <a href="./film.mp4">Download the film</a>.
+          </video>
+        </div>
+        <div class="video-meta">
+          <p class="video-caption">A 27-second tour of the five pillars, the labs, and the tutor loop. No voiceover.</p>
+          <a class="video-credits" href="./film-credits.txt">Music and film credits</a>
         </div>
       </div>
     </section>
@@ -199,6 +222,7 @@
       <div class="footer-links">
         <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum">GitHub</a>
         <a href="./deck/">Deck</a>
+        <a href="#film">Film</a>
         <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum/blob/main/curriculum/07-sources.md">Sources</a>
       </div>
       <span>Built from primary sources. Linked material belongs to its authors.</span>

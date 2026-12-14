@@ -1,0 +1,13 @@
+Film credits
+
+A Canonical AI Curriculum explainer.
+26.8 seconds. 1920x1080. 30 fps. No voiceover.
+
+Music: "Through The Looking Glass" by Coverr.
+Source: https://coverr.co/free-stock-music
+Licence: Coverr License, https://coverr.co/license
+Credit is not required. The track was edited at bar lines for the film and its
+levels were adjusted.
+
+Design audit: unslop by Damir Sokolovsky, CC BY 4.0.
+Motion system: cinetic.

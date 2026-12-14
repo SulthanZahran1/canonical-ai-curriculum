@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Canonical AI Curriculum - 14-Slide Deck</title>
   <meta name="description" content="Five pillars. Twenty lessons. Five labs. One Socratic tutor. A primary-source path through production AI systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -29,7 +32,7 @@
       <section class="slide is-active" data-theme="light" data-section="01 / Cover" data-title="The Canonical AI Curriculum">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">PRIMARY-SOURCE LEARNING REPOSITORY</span>
+            <span class="kicker">Primary-source learning repository</span>
             <h1 class="cover-title">The Canonical AI Curriculum</h1>
             <p class="cover-sub">Five pillars. Twenty lessons. Five labs. One tutor.</p>
           </div>
@@ -37,6 +40,9 @@
             A free path through the distributed systems, GPU inference, model training, retrieval engineering,
             and math that production AI teams actually use. Everything runs locally in Python 3.11 with no GPU required.
           </p>
+          <div class="cover-actions">
+            <a class="film-link" href="../film.mp4">Watch the film</a>
+          </div>
         </div>
       </section>
 
@@ -44,7 +50,7 @@
       <section class="slide" data-theme="light" data-section="02 / The Problem" data-title="Summaries Build Vocabulary; Systems Build Instincts">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">THE PROBLEM</span>
+            <span class="kicker">The problem</span>
             <h2 class="slide-title">Summaries build vocabulary. Systems build instincts.</h2>
             <p class="slide-sub">
               A 3.8-hour condensed video track is not the same product as the primary university courses and codebases behind production AI.
@@ -72,7 +78,7 @@
       <section class="slide" data-theme="dark" data-section="03 / The Rule" data-title="One Source, One Build, One Teach-Back">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">THE OPERATING RULE</span>
+            <span class="kicker">The operating rule</span>
             <h2 class="slide-title">Read one primary source. Build one mechanism. Explain it back.</h2>
           </div>
           <div class="step-strip">
@@ -99,7 +105,7 @@
       <section class="slide" data-theme="light" data-section="04 / The Map" data-title="Five Pillars Stacked Vertically">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">THE MAP</span>
+            <span class="kicker">The map</span>
             <h2 class="slide-title">Five pillars, one pillar at a time</h2>
           </div>
           <ol class="rule-list">
@@ -136,7 +142,7 @@
       <section class="slide" data-theme="light" data-section="05 / Pillar 1" data-title="Systems: Tail Latency">
         <div class="slide-inner split">
           <div class="header-block">
-            <span class="kicker">PILLAR 1 · SYSTEMS</span>
+            <span class="kicker">Pillar 1 · Systems</span>
             <h2 class="slide-title">MIT 6.5840 + CMU 15-445</h2>
             <ul class="clean-list">
               <li><strong>Sources:</strong> MIT 6.5840 Go labs, CMU 15-445 BusTub, DDIA 2nd ed., Google SRE, Amazon Builders' Library, and <em>The Tail at Scale</em>.</li>
@@ -145,7 +151,7 @@
             </ul>
           </div>
           <div class="panel">
-            <span class="panel-label">LAB 01 TRACE (base=10ms, tail=500ms, p=1%)</span>
+            <span class="panel-label">Lab 01 trace (base=10ms, tail=500ms, p=1%)</span>
             <table class="data-table">
               <thead>
                 <tr><th>Shards</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th></tr>
@@ -165,7 +171,7 @@
       <section class="slide" data-theme="light" data-section="06 / Pillar 2" data-title="Inference: KV Cache">
         <div class="slide-inner split">
           <div class="header-block">
-            <span class="kicker">PILLAR 2 · INFERENCE</span>
+            <span class="kicker">Pillar 2 · Inference</span>
             <h2 class="slide-title">Prefill is compute-bound. Decode is bandwidth-bound.</h2>
             <ul class="clean-list">
               <li><strong>Sources:</strong> JAX <em>How To Scale Your Model</em> (Parts 1, 7, 8, 12), MIT 6.5940, GPU MODE, vLLM, Sarathi-Serve, SGLang, and DistServe.</li>
@@ -174,7 +180,7 @@
             </ul>
           </div>
           <div class="panel">
-            <span class="panel-label">LAB 02 TRACE (32L, 8 KV heads, 128 dim, 8192 ctx, fp16)</span>
+            <span class="panel-label">Lab 02 trace (32L, 8 KV heads, 128 dim, 8192 ctx, fp16)</span>
             <table class="data-table">
               <thead>
                 <tr><th>Batch</th><th class="num">KV Cache</th><th class="num">H100 Roofline</th></tr>
@@ -194,7 +200,7 @@
       <section class="slide" data-theme="light" data-section="07 / Pillar 3" data-title="Research: BPE Tokenizer">
         <div class="slide-inner split">
           <div class="header-block">
-            <span class="kicker">PILLAR 3 · RESEARCH</span>
+            <span class="kicker">Pillar 3 · Research</span>
             <h2 class="slide-title">CS336: tokenizer to transformer to scaling</h2>
             <ul class="clean-list">
               <li><strong>Sources:</strong> Stanford CS336 (Spring 2026), Hugging Face <em>Ultra-Scale Playbook</em>, CMU 10-414, TinyTorch, Karpathy Zero to Hero, and Llama 3.</li>
@@ -203,7 +209,7 @@
             </ul>
           </div>
           <div class="panel">
-            <span class="panel-label">LAB 03 MECHANISM</span>
+            <span class="panel-label">Lab 03 mechanism</span>
             <pre class="code-block">train_bpe(text, vocab_size)
   1. Count adjacent token pairs
   2. Pick highest count (tie -> lexicographic)
@@ -220,7 +226,7 @@ decode(tokens)       -> exact round-trip string</pre>
       <section class="slide" data-theme="light" data-section="08 / Pillar 4" data-title="AI Engineering: BM25 and nDCG">
         <div class="slide-inner split">
           <div class="header-block">
-            <span class="kicker">PILLAR 4 · AI ENGINEERING</span>
+            <span class="kicker">Pillar 4 · AI engineering</span>
             <h2 class="slide-title">Retrieval is an evaluation problem first</h2>
             <ul class="clean-list">
               <li><strong>Sources:</strong> Manning et al. <em>Introduction to Information Retrieval</em>, Chip Huyen <em>AI Engineering</em>, Anthropic agent and contextual retrieval guides, and Hugging Face Learn.</li>
@@ -229,7 +235,7 @@ decode(tokens)       -> exact round-trip string</pre>
             </ul>
           </div>
           <div class="panel">
-            <span class="panel-label">LAB 04 TRACE (5 LABELED QUERIES, 6 DOCS)</span>
+            <span class="panel-label">Lab 04 trace (5 labeled queries, 6 docs)</span>
             <table class="data-table">
               <thead>
                 <tr><th>Retriever</th><th class="num">Recall@2</th><th class="num">MRR</th><th class="num">nDCG@3</th></tr>
@@ -248,7 +254,7 @@ decode(tokens)       -> exact round-trip string</pre>
       <section class="slide" data-theme="light" data-section="09 / Pillar 5" data-title="Math: Gradient Check">
         <div class="slide-inner split">
           <div class="header-block">
-            <span class="kicker">PILLAR 5 · MATH</span>
+            <span class="kicker">Pillar 5 · Math</span>
             <h2 class="slide-title">Matrix calculus and probability, verified in code</h2>
             <ul class="clean-list">
               <li><strong>Sources:</strong> Parr and Howard <em>Matrix Calculus</em>, <em>Mathematics for Machine Learning</em>, MIT 6.042J, Harvard Stat 110, and Murphy <em>Probabilistic ML</em>.</li>
@@ -257,7 +263,7 @@ decode(tokens)       -> exact round-trip string</pre>
             </ul>
           </div>
           <div class="panel">
-            <span class="panel-label">LAB 05 TRACE (eps = 1e-5)</span>
+            <span class="panel-label">Lab 05 trace (eps = 1e-5)</span>
             <pre class="code-block">numerical = (L(theta + eps) - L(theta - eps)) / (2 * eps)
 rel_error = |ana - num| / max(|ana|, |num|, 1e-12)
 
@@ -273,7 +279,7 @@ Loss after step:    0.141894</pre>
       <section class="slide" data-theme="dark" data-section="10 / The Tutor" data-title="The Socratic Loop">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">THE SOCRATIC LOOP</span>
+            <span class="kicker">The Socratic loop</span>
             <h2 class="slide-title">Strict checks instead of passive reading</h2>
             <p class="slide-sub">Adapted from the Socratic Tutor skill (MIT, Jane Street) and wired into <code>tutor/tutor.py</code>.</p>
           </div>
@@ -311,7 +317,7 @@ Loss after step:    0.141894</pre>
       <section class="slide" data-theme="light" data-section="11 / Cadence" data-title="A Week: 6 to 8 Hours">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">WEEKLY CADENCE</span>
+            <span class="kicker">Weekly cadence</span>
             <h2 class="slide-title">One pillar, 6 to 8 focused hours a week</h2>
             <p class="slide-sub">Twelve weeks takes one pillar from first reading through a real capstone build.</p>
           </div>
@@ -329,7 +335,7 @@ Loss after step:    0.141894</pre>
       <section class="slide" data-theme="light" data-section="12 / Mastery" data-title="What Done Means">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">COMPLETION CRITERIA</span>
+            <span class="kicker">Completion criteria</span>
             <h2 class="slide-title">Observable proof for every pillar</h2>
           </div>
           <div class="grid-2x2">
@@ -361,7 +367,7 @@ Loss after step:    0.141894</pre>
       <section class="slide" data-theme="light" data-section="13 / Limits" data-title="What This Is Not">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">HONEST LIMITS</span>
+            <span class="kicker">Honest limits</span>
             <h2 class="slide-title">What this repository is not</h2>
           </div>
           <div class="grid-2x2">
@@ -389,11 +395,11 @@ Loss after step:    0.141894</pre>
       <section class="slide" data-theme="dark" data-section="14 / Start" data-title="Start Now">
         <div class="slide-inner">
           <div class="header-block">
-            <span class="kicker">START HERE</span>
+            <span class="kicker">Start here</span>
             <h2 class="slide-title">Clone, run the tests, start one pillar</h2>
           </div>
           <div class="panel">
-            <span class="panel-label">TERMINAL</span>
+            <span class="panel-label">Terminal</span>
             <pre class="code-block">git clone https://github.com/SulthanZahran1/canonical-ai-curriculum.git
 cd canonical-ai-curriculum
 make test
@@ -413,7 +419,7 @@ make tutor</pre>
         <div class="progress-wrap" aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <span class="hint-keys">Left / Right / Space · Home / End · N notes · G grid</span>
+        <span class="hint-keys"><kbd>Left</kbd> <kbd>Right</kbd> <kbd>Space</kbd> · <kbd>Home</kbd> <kbd>End</kbd> · <kbd>N</kbd> notes · <kbd>G</kbd> grid</span>
       </div>
       <div class="nav-controls">
         <button class="chrome-btn" id="btnPrev" type="button">Prev</button>
@@ -423,15 +429,15 @@ make tutor</pre>
 
     <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
       <div class="drawer-head">
-        <h3 style="font-size:15px;">Speaker Notes</h3>
+        <h3 class="drawer-title">Speaker notes</h3>
         <button class="chrome-btn" id="btnCloseNotes" type="button">Close</button>
       </div>
       <div class="notes-body" id="notesBody"></div>
     </aside>
 
     <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide overview grid">
-      <div class="drawer-head" style="max-width:1120px; width:100%; margin:0 auto;">
-        <h2 style="font-size:20px;">All 14 Slides</h2>
+      <div class="drawer-head overview-head">
+        <h2 class="overview-title">All 14 slides</h2>
         <button class="chrome-btn" id="btnCloseOverview" type="button">Close (Esc)</button>
       </div>
       <div class="overview-grid" id="overviewGrid"></div>

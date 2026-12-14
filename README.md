@@ -6,6 +6,10 @@ A free, primary-source path through the systems, inference, training, engineerin
 
 The 14-slide overview lives at [labs.zahranm.dev/curriculum/deck](https://labs.zahranm.dev/curriculum/deck/).
 
+## Watch the film
+
+Watch the 27-second tour at [labs.zahranm.dev/curriculum/film.mp4](https://labs.zahranm.dev/curriculum/film.mp4). Music and film credits are in `site/film-credits.txt`.
+
 ## The five pillars
 
 1. **Systems** ([curriculum/01-systems.md](curriculum/01-systems.md)): Distributed systems, storage engines, databases, and site reliability engineering (SRE) from MIT 6.5840, CMU 15-445, and production papers.
@@ -97,6 +101,6 @@ Read a short sample exchange in [docs/session-example.md](docs/session-example.m
 
 ## Sources and attribution
 
-Every course, textbook, and paper referenced in this repository is listed with its free or paid status in [curriculum/07-sources.md](curriculum/07-sources.md). All linked primary material belongs to its respective authors and universities. The Socratic tutoring protocol in [tutor/SKILL.md](tutor/SKILL.md) is adapted from the Socratic Tutor skill (MIT, Jane Street).
+Every course, textbook, and paper referenced in this repository is listed with its free or paid status in [curriculum/07-sources.md](curriculum/07-sources.md). All linked primary material belongs to its respective authors and universities. The Socratic tutoring protocol in [tutor/SKILL.md](tutor/SKILL.md) is adapted from the Socratic Tutor skill (MIT, Jane Street). Design audit: unslop by Damir Sokolovsky, CC BY 4.0.
 
 Read the primary source, build the mechanism, and explain it back until it holds under pressure.
