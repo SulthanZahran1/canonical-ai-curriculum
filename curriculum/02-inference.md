@@ -17,6 +17,13 @@ This pillar teaches the hardware and scheduling rules behind fast LLM serving. Y
 | 5 | Readable reference engines | `nano-vllm` and `mini-sglang` source code walkthroughs |
 | 6 | Capacity and benchmarking tools | GuideLLM for traffic sweeps, GenZ and llm-analysis for capacity math |
 
+## Lesson sequence
+
+1. [Lesson 2.1: Roofline and KV cache](lessons/02-inference/01-roofline-and-kv-cache.md) - Prefill versus decode rooflines, KV cache sizing, and HBM batch limits.
+2. [Lesson 2.2: Batching and PagedAttention](lessons/02-inference/02-batching-and-paged-attention.md) - Block tables, eliminating KV fragmentation, continuous batching, and chunked prefill.
+3. [Lesson 2.3: Kernels and quantization](lessons/02-inference/03-kernels-and-quantization.md) - Kernel fusion, FlashAttention SRAM tiling, Triton puzzles, and low-bit weights.
+4. [Lesson 2.4: Parallelism and serving](lessons/02-inference/04-parallelism-and-serving.md) - Tensor and pipeline parallelism, prefill/decode disaggregation, and GuideLLM capacity sweeps.
+
 ## The mechanism
 
 ```

@@ -17,6 +17,13 @@ This pillar strips away wrapper libraries so you build language modeling pieces 
 | 5 | Meta, *The Llama 3 Herd of Models* | 16,384 H100 GPUs, three-layer Clos RoCE (RDMA over Converged Ethernet) network, 466 hardware interruptions in 54 days |
 | 6 | Apple, *Apple Intelligence Foundation Language Models* | AXLearn/JAX, 4D parallelism, personally identifiable information (PII) and quality filtering, Private Cloud Compute, on-device low-rank adaptation (LoRA) |
 
+## Lesson sequence
+
+1. [Lesson 3.1: Tokenization and transformers](lessons/03-research/01-tokenization-and-transformers.md) - Byte-pair encoding merge order, vocabulary trade-offs, and from-scratch transformer blocks.
+2. [Lesson 3.2: Pretraining and scaling](lessons/03-research/02-pretraining-and-scaling.md) - Mixed-precision training memory, 5D parallelism, activation recomputation, and scaling laws.
+3. [Lesson 3.3: Post-training and reasoning RL](lessons/03-research/03-post-training-and-reasoning-rl.md) - SFT, LoRA/QLoRA, DPO, verifier-based GRPO, and catching reward hacking.
+4. [Lesson 3.4: Data and evaluation](lessons/03-research/04-data-and-evaluation.md) - Deduplication, quality filtering, false-positive audits, and benchmark decontamination.
+
 ## The mechanism
 
 ```

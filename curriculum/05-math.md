@@ -16,6 +16,13 @@ This pillar focuses only on the math required to read papers and debug training 
 | 4 | Harvard Stat 110: Probability | Random variables, conditioning, Bayes' rule, expectation, variance, and distributions |
 | 5 | Kevin Murphy, *Probabilistic Machine Learning* | Probabilistic modeling, maximum likelihood, cross-entropy, and inference |
 
+## Lesson sequence
+
+1. [Lesson 5.1: Linear algebra for shapes](lessons/05-math/01-linear-algebra-for-shapes.md) - Matrix multiplication rules, batched attention shapes, and catching silent broadcasts.
+2. [Lesson 5.2: Probability and losses](lessons/05-math/02-probability-and-losses.md) - Maximum likelihood estimation, stable softmax, and categorical cross-entropy versus squared error.
+3. [Lesson 5.3: Matrix calculus and backprop](lessons/05-math/03-matrix-calculus-and-backprop.md) - Reverse-mode chain rule and central finite-difference gradient verification.
+4. [Lesson 5.4: Reading papers with math](lessons/05-math/04-reading-papers-with-math.md) - Four-part paper breakdowns and 50-line equation reimplementations.
+
 ## The mechanism
 
 ```

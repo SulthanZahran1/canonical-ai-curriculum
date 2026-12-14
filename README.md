@@ -1,6 +1,6 @@
 # canonical-ai-curriculum
 
-**Five pillars. Five labs. One Socratic tutor.**
+**Five pillars. Twenty lessons. Five labs. One Socratic tutor.**
 
 A free, primary-source path through the systems, inference, training, engineering, and math that production AI teams actually use. Read the source, build the mechanism, explain it back. Everything in this repository runs locally with Python 3.11 and the standard library, with no GPU (graphics processing unit) and no external packages required.
 
@@ -13,6 +13,18 @@ The 14-slide overview lives at [labs.zahranm.dev/curriculum/deck](https://labs.z
 3. **Research** ([curriculum/03-research.md](curriculum/03-research.md)): Language model pretraining, tokenization, distributed parallelism, and post-training from Stanford CS336 and the Ultra-Scale Playbook.
 4. **AI engineering** ([curriculum/04-ai-engineering.md](curriculum/04-ai-engineering.md)): Retrieval-augmented generation (RAG), offline evaluation, context engineering, and tool-using agents grounded in information retrieval fundamentals.
 5. **Math** ([curriculum/05-math.md](curriculum/05-math.md)): Linear algebra, probability, and matrix calculus applied directly to backpropagation and structured paper reading.
+
+## The lesson sequences
+
+Each pillar breaks down into four focused lessons in [curriculum/lessons/README.md](curriculum/lessons/README.md): one primary reading, one core mechanism, one 30 to 90 minute exercise, and five Socratic checks.
+
+| Pillar | Lessons |
+| --- | --- |
+| Systems | [1.1 RPC and tail latency](curriculum/lessons/01-systems/01-rpc-timeouts-and-tail-latency.md), [1.2 Storage engines](curriculum/lessons/01-systems/02-storage-engines-and-indexes.md), [1.3 Consensus and sharding](curriculum/lessons/01-systems/03-consensus-and-sharding.md), [1.4 Operations and SRE](curriculum/lessons/01-systems/04-operations-and-sre.md) |
+| Inference | [2.1 Roofline and KV cache](curriculum/lessons/02-inference/01-roofline-and-kv-cache.md), [2.2 Batching and PagedAttention](curriculum/lessons/02-inference/02-batching-and-paged-attention.md), [2.3 Kernels and quantization](curriculum/lessons/02-inference/03-kernels-and-quantization.md), [2.4 Parallelism and serving](curriculum/lessons/02-inference/04-parallelism-and-serving.md) |
+| Research | [3.1 Tokenization and transformers](curriculum/lessons/03-research/01-tokenization-and-transformers.md), [3.2 Pretraining and scaling](curriculum/lessons/03-research/02-pretraining-and-scaling.md), [3.3 Post-training and RL](curriculum/lessons/03-research/03-post-training-and-reasoning-rl.md), [3.4 Data and evaluation](curriculum/lessons/03-research/04-data-and-evaluation.md) |
+| AI engineering | [4.1 Retrieval and BM25](curriculum/lessons/04-ai-engineering/01-retrieval-and-bm25.md), [4.2 RAG and context](curriculum/lessons/04-ai-engineering/02-rag-and-context.md), [4.3 Evaluation harness](curriculum/lessons/04-ai-engineering/03-evaluation-harness.md), [4.4 Agents and MCP](curriculum/lessons/04-ai-engineering/04-agents-and-mcp.md) |
+| Math | [5.1 Linear algebra for shapes](curriculum/lessons/05-math/01-linear-algebra-for-shapes.md), [5.2 Probability and losses](curriculum/lessons/05-math/02-probability-and-losses.md), [5.3 Matrix calculus and backprop](curriculum/lessons/05-math/03-matrix-calculus-and-backprop.md), [5.4 Reading papers with math](curriculum/lessons/05-math/04-reading-papers-with-math.md) |
 
 ## The five labs
 

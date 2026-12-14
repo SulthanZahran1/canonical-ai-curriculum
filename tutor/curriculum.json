@@ -9,6 +9,12 @@
       "anchor": "the-mechanism",
       "lab": "labs/01-tail-latency",
       "lab_command": "make lab-01",
+      "lessons": [
+        "curriculum/lessons/01-systems/01-rpc-timeouts-and-tail-latency.md",
+        "curriculum/lessons/01-systems/02-storage-engines-and-indexes.md",
+        "curriculum/lessons/01-systems/03-consensus-and-sharding.md",
+        "curriculum/lessons/01-systems/04-operations-and-sre.md"
+      ],
       "primary_source": "Google, The Tail at Scale (CACM 2013) + MIT 6.5840",
       "skills": [
         "nearest-rank percentiles (p50, p95, p99)",
@@ -25,6 +31,12 @@
       "anchor": "the-mechanism",
       "lab": "labs/02-kv-cache",
       "lab_command": "make lab-02",
+      "lessons": [
+        "curriculum/lessons/02-inference/01-roofline-and-kv-cache.md",
+        "curriculum/lessons/02-inference/02-batching-and-paged-attention.md",
+        "curriculum/lessons/02-inference/03-kernels-and-quantization.md",
+        "curriculum/lessons/02-inference/04-parallelism-and-serving.md"
+      ],
       "primary_source": "Google/JAX How To Scale Your Model (Parts 1, 7, 8, 12) + vLLM/PagedAttention",
       "skills": [
         "prefill compute-bound vs decode bandwidth-bound phases",
@@ -43,6 +55,12 @@
       "anchor": "the-mechanism",
       "lab": "labs/03-tokenizer",
       "lab_command": "make lab-03",
+      "lessons": [
+        "curriculum/lessons/03-research/01-tokenization-and-transformers.md",
+        "curriculum/lessons/03-research/02-pretraining-and-scaling.md",
+        "curriculum/lessons/03-research/03-post-training-and-reasoning-rl.md",
+        "curriculum/lessons/03-research/04-data-and-evaluation.md"
+      ],
       "primary_source": "Stanford CS336 (Spring 2026) + Karpathy Zero to Hero",
       "skills": [
         "character/byte-level BPE merge training with deterministic tie-breaking",
@@ -59,6 +77,12 @@
       "anchor": "the-mechanism",
       "lab": "labs/04-retrieval-eval",
       "lab_command": "make lab-04",
+      "lessons": [
+        "curriculum/lessons/04-ai-engineering/01-retrieval-and-bm25.md",
+        "curriculum/lessons/04-ai-engineering/02-rag-and-context.md",
+        "curriculum/lessons/04-ai-engineering/03-evaluation-harness.md",
+        "curriculum/lessons/04-ai-engineering/04-agents-and-mcp.md"
+      ],
       "primary_source": "Manning et al. Introduction to Information Retrieval + Chip Huyen AI Engineering",
       "skills": [
         "BM25 term frequency saturation and document length normalization",
@@ -75,6 +99,12 @@
       "anchor": "the-mechanism",
       "lab": "labs/05-gradient-check",
       "lab_command": "make lab-05",
+      "lessons": [
+        "curriculum/lessons/05-math/01-linear-algebra-for-shapes.md",
+        "curriculum/lessons/05-math/02-probability-and-losses.md",
+        "curriculum/lessons/05-math/03-matrix-calculus-and-backprop.md",
+        "curriculum/lessons/05-math/04-reading-papers-with-math.md"
+      ],
       "primary_source": "Parr and Howard Matrix Calculus + Mathematics for Machine Learning",
       "skills": [
         "chain rule through linear layers and tanh nonlinearities",

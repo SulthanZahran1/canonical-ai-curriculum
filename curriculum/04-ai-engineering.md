@@ -17,6 +17,13 @@ This pillar treats retrieval-augmented generation (RAG) and agent workflows as m
 | 5 | *Designing Data-Intensive Applications*, 2nd edition | Vector indexes, sync engines, and production data pipelines behind retrieval |
 | 6 | Foundational papers | RAG (Lewis et al., 2020), Self-Consistency, ReAct, and Let's Verify Step by Step |
 
+## Lesson sequence
+
+1. [Lesson 4.1: Retrieval and BM25](lessons/04-ai-engineering/01-retrieval-and-bm25.md) - Inverted indexes, IDF, BM25 length normalization, and isolating retrieval misses.
+2. [Lesson 4.2: RAG and context](lessons/04-ai-engineering/02-rag-and-context.md) - Chunking boundaries, contextual headers, and grounded context assembly.
+3. [Lesson 4.3: Evaluation harness](lessons/04-ai-engineering/03-evaluation-harness.md) - Labeled query sets, Recall@k, MRR, task pass rates, and judge calibration.
+4. [Lesson 4.4: Agents and MCP](lessons/04-ai-engineering/04-agents-and-mcp.md) - Fixed workflows versus bounded tool-calling agents and Model Context Protocol interfaces.
+
 ## The mechanism
 
 ```

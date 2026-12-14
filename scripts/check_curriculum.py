@@ -19,12 +19,18 @@ LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 
 def strip_code_fences(markdown_text: str) -> str:
     lines: list[str] = []
-    in_fence = False
+    fence_len = 0
     for line in markdown_text.splitlines():
-        if line.strip().startswith("```"):
-            in_fence = not in_fence
+        stripped = line.strip()
+        match = re.match(r"^(`{3,})", stripped)
+        if match:
+            ticks = len(match.group(1))
+            if fence_len == 0:
+                fence_len = ticks
+            elif ticks >= fence_len:
+                fence_len = 0
             continue
-        if not in_fence:
+        if fence_len == 0:
             lines.append(line)
     return "\n".join(lines)
 
@@ -43,10 +49,10 @@ def heading_slugs(markdown_text: str) -> set[str]:
     return slugs
 
 
-def check_curriculum_json(errors: list[str]) -> int:
+def check_curriculum_json(errors: list[str]) -> tuple[int, int]:
     if not CURRICULUM_JSON.is_file():
         errors.append(f"Missing {CURRICULUM_JSON.relative_to(REPO_ROOT)}")
-        return 0
+        return 0, 0
 
     with CURRICULUM_JSON.open("r", encoding="utf-8") as fh:
         data = json.load(fh)
@@ -54,8 +60,9 @@ def check_curriculum_json(errors: list[str]) -> int:
     modules = data.get("modules", [])
     if not modules:
         errors.append("tutor/curriculum.json contains no modules")
-        return 0
+        return 0, 0
 
+    lesson_count = 0
     for mod in modules:
         mid = mod.get("id", "<unknown>")
         rel_path = mod.get("path", "")
@@ -74,6 +81,17 @@ def check_curriculum_json(errors: list[str]) -> int:
                         f"(found: {', '.join(sorted(slugs))})"
                     )
 
+        lessons = mod.get("lessons", [])
+        if not isinstance(lessons, list) or not lessons:
+            errors.append(f"[{mid}] Missing or empty lessons list in curriculum.json")
+        else:
+            for lesson_rel in lessons:
+                lesson_path = (REPO_ROOT / lesson_rel).resolve()
+                if not lesson_path.is_file():
+                    errors.append(f"[{mid}] Missing lesson file: {lesson_rel}")
+                else:
+                    lesson_count += 1
+
         lab_rel = mod.get("lab", "")
         lab_dir = (REPO_ROOT / lab_rel).resolve()
         if not lab_dir.is_dir():
@@ -84,7 +102,7 @@ def check_curriculum_json(errors: list[str]) -> int:
                 if not req_path.is_file():
                     errors.append(f"[{mid}] Missing required lab file: {lab_rel}/{req}")
 
-    return len(modules)
+    return len(modules), lesson_count
 
 
 def check_local_links(md_files: list[pathlib.Path], errors: list[str]) -> int:
@@ -137,10 +155,10 @@ def check_local_links(md_files: list[pathlib.Path], errors: list[str]) -> int:
 
 def main() -> int:
     errors: list[str] = []
-    module_count = check_curriculum_json(errors)
+    module_count, lesson_count = check_curriculum_json(errors)
 
     md_files = [REPO_ROOT / "README.md"] + sorted(
-        (REPO_ROOT / "curriculum").glob("*.md")
+        (REPO_ROOT / "curriculum").rglob("*.md")
     )
     missing_docs = [p for p in md_files if not p.is_file()]
     for p in missing_docs:
@@ -155,7 +173,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Curriculum check OK: {module_count} modules, "
+        f"Curriculum check OK: {module_count} modules, {lesson_count} lessons, "
         f"{module_count} labs (4 files each), "
         f"{link_count} local links across {len(existing_md)} markdown files."
     )

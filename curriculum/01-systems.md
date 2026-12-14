@@ -20,6 +20,13 @@ Work through these primary sources in order. Do not skip the code labs inside th
 | 6 | Google SRE trilogy + Fly.io Gossip Glomers | Error budgets, overload handling, and Maelstrom distributed challenges (unique IDs, gossip broadcast, CRDTs, Kafka-style logs, transactional KV) |
 | 7 | Production systems papers | Amazon DynamoDB, Amazon S3 ShardStore, Meta TAO, Meta Scaling Memcache at Facebook, Apple FoundationDB, Google Spanner, Google Maglev |
 
+## Lesson sequence
+
+1. [Lesson 1.1: RPC, timeouts, and tail latency](lessons/01-systems/01-rpc-timeouts-and-tail-latency.md) - Fan-out tail amplification, timeouts, retries with jitter, and load shedding.
+2. [Lesson 1.2: Storage engines and indexes](lessons/01-systems/02-storage-engines-and-indexes.md) - Buffer pools, B+tree page layouts, and LSM-tree write amplification.
+3. [Lesson 1.3: Consensus and sharding](lessons/01-systems/03-consensus-and-sharding.md) - Raft quorums, leader leases, stale-read failure modes, and key partitioning.
+4. [Lesson 1.4: Operations and SRE](lessons/01-systems/04-operations-and-sre.md) - SLOs, error budgets, safe rollouts, static stability, and first-minute Linux triage.
+
 ## The mechanism
 
 ```
