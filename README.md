@@ -4,6 +4,8 @@
 
 A free, primary-source path through the systems, inference, training, engineering, and math that production AI teams actually use. Read the source, build the mechanism, explain it back. Everything in this repository runs locally with Python 3.11 and the standard library, with no GPU (graphics processing unit) and no external packages required.
 
+The 14-slide overview lives at [labs.zahranm.dev/curriculum/deck](https://labs.zahranm.dev/curriculum/deck/).
+
 ## The five pillars
 
 1. **Systems** ([curriculum/01-systems.md](curriculum/01-systems.md)): Distributed systems, storage engines, databases, and site reliability engineering (SRE) from MIT 6.5840, CMU 15-445, and production papers.
