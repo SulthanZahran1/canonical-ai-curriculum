@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tokenizer and context - Interactive labs</title>
+  <meta name="description" content="Toy word-piece tokenizer and context window budget calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 03 · AI research</p>
+        <h1>Tokenizer and context</h1>
+        <p class="lead">A model reads subword token pieces, and every token spends a finite context budget. Subword tokenization keeps common words whole while splitting long or rare words into smaller pieces.</p>
+        <p class="lab-meta-line">Toy word-piece tokenizer. Common words stay whole; long words split into readable pieces. This is the mechanism, not an OpenAI or Llama vocabulary.</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Input and context budget</h2>
+            <div class="field">
+              <label for="sourceText">Prompt text</label>
+              <textarea id="sourceText" rows="6"></textarea>
+              <p class="field-hint">Type or paste any text. Common words and words up to 8 characters stay whole; longer words split at common affixes and vowel/consonant boundaries with leading spaces attached.</p>
+            </div>
+
+            <div class="field">
+              <label for="contextWindow">Context window</label>
+              <select id="contextWindow">
+                <option value="8192">8K (8,192 tokens)</option>
+                <option value="32768">32K (32,768 tokens)</option>
+                <option value="131072" selected>128K (131,072 tokens)</option>
+                <option value="200000">200K (200,000 tokens)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="reservedOutput">Reserved output tokens</label>
+                <output id="reservedOutputVal" for="reservedOutput">8,192</output>
+              </div>
+              <input id="reservedOutput" type="range" min="0" max="131072" step="256" value="8192" />
+              <p class="field-hint">Output tokens reserved for generation reduce the remaining budget available to your prompt.</p>
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Token stream and budget</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Tokens</span>
+                <span class="stat-value" id="statTokens">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Characters</span>
+                <span class="stat-value" id="statChars">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Words</span>
+                <span class="stat-value" id="statWords">0</span>
+              </div>
+              <div class="stat-box" id="roomBox">
+                <span class="stat-label">Input room left</span>
+                <span class="stat-value" id="statRoomLeft">0</span>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="field-head">
+                <span class="stat-label">Input budget used</span>
+                <output id="budgetUsedPct">0.00%</output>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgress">
+                <div class="meter-fill" id="budgetFill"></div>
+              </div>
+              <p class="field-hint" id="budgetStatus"></p>
+            </div>
+
+            <div class="field">
+              <span class="field-legend" id="tokenStreamLegend">Token pieces (hover any chip for token ID)</span>
+              <div class="token-stream" id="tokenStream"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            Toy word-piece tokenizer. Common words stay whole; long words split into readable pieces. This is the mechanism, not an OpenAI or Llama vocabulary.
+            Input is segmented into leading whitespace plus a word, number, or single punctuation mark so leading spaces stay attached to the following token.
+            Words of 8 characters or fewer and a small set of common words stay whole; numbers stay whole and punctuation stays separate.
+            Longer words split at common prefixes and suffixes first, then split any long remaining stem into 3-6 character pieces at vowel/consonant boundaries.
+            Distinct final pieces receive stable integer token IDs in first-seen order.
+          </p>
+          <p>
+            Why this matters: subword tokenization lets a model represent common words as single tokens while breaking long or rare words into reusable pieces without needing an entry for every spelling.
+            Token counts below reflect this toy word-piece approximation rather than exact production model token counts.
+          </p>
+          <pre class="formula-box">input_budget = context_window - reserved_output
+input_room_left = input_budget - token_count
+budget_exceeded = token_count &gt; input_budget</pre>
+          <p>
+            For real byte-pair encoding from scratch, run Python Lab 03 (<code>make lab-03</code>) in this repository.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

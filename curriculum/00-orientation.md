@@ -56,4 +56,6 @@ A single typical week looks like this:
 
 ## Next step
 
+The five tracks follow the same public five-track map as Fanout: **System design**, **Inference engineering**, **AI research**, **AI engineering**, and **Advanced ML math** (see [docs/fanout-map.md](../docs/fanout-map.md)). You can also explore the eight browser-based [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/) alongside the Python labs.
+
 Run `make test` to verify your local Python environment, run `python3 tutor/tutor.py diagnostic` to gauge where you stand across all five pillars, and then pick one pillar from [curriculum/README.md](README.md).

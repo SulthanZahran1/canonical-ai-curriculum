@@ -1,4 +1,4 @@
-# Pillar 5: Math
+# Pillar 5: Advanced ML math
 
 ## Why this exists
 
@@ -39,7 +39,7 @@ Backpropagation is the chain rule applied from the scalar loss back to every wei
 
 ## Build
 
-Lab: [labs/05-gradient-check/README.md](../labs/05-gradient-check/README.md)
+Lab: [labs/05-gradient-check/README.md](../labs/05-gradient-check/README.md) | Interactive companion: [Math decoder](https://labs.zahranm.dev/curriculum/interactive/math-decoder/) (in [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/))
 
 Command:
 

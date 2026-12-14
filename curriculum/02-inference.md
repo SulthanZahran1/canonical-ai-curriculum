@@ -1,4 +1,4 @@
-# Pillar 2: Inference
+# Pillar 2: Inference engineering
 
 ## Why this exists
 
@@ -42,7 +42,7 @@ LLM serving splits into two phases with opposite hardware bottlenecks. Prefill p
 
 ## Build
 
-Lab: [labs/02-kv-cache/README.md](../labs/02-kv-cache/README.md)
+Lab: [labs/02-kv-cache/README.md](../labs/02-kv-cache/README.md) | Interactive companion: [KV cache and inference memory](https://labs.zahranm.dev/curriculum/interactive/inference-memory/) (in [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/))
 
 Command:
 

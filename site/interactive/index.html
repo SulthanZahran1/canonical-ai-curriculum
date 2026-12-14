@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive labs - The Canonical AI Curriculum</title>
+  <meta name="description" content="Eight browser-based teaching instruments for ML math, systems latency, tokenization, KV cache sizing, RAG chunking, agent reliability, sampling, and eval confidence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="./interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Interactive navigation">
+        <a class="is-current" href="./" aria-current="page">Interactive labs</a>
+        <a href="../deck/">Deck</a>
+        <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Browser instruments</p>
+        <h1>Interactive labs</h1>
+        <p class="lead">Change one input. See the mechanism move.</p>
+        <p class="lab-meta-line">Every result is calculated on this device. No input leaves the page.</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="hub-toolbar">
+          <div class="field">
+            <label for="labFilter">Filter labs by title, track, or keyword</label>
+            <input
+              id="labFilter"
+              type="search"
+              placeholder="Search math, latency, tokens, RAG, agents"
+              autocomplete="off"
+            />
+          </div>
+          <p class="hub-count" id="labCount" aria-live="polite">8 of 8 labs</p>
+        </div>
+
+        <ol class="hub-list" id="hubList">
+          <li class="hub-row" data-search="01 math decoder advanced ml math symbols notation equations linear algebra calculus probability transformers gpu">
+            <span class="row-num">01</span>
+            <span class="hub-title">Math decoder</span>
+            <span class="hub-track">Advanced ML math</span>
+            <span class="hub-desc">Search 52 plain-text ML and GPU symbols, then expand each row for its meaning and a concrete example.</span>
+            <a class="btn hub-action" href="./math-decoder/" aria-label="Open Math decoder">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="02 latency ladder system design numbers every programmer should know cpu memory network ssd disk wan log scale year">
+            <span class="row-num">02</span>
+            <span class="hub-title">Latency ladder</span>
+            <span class="hub-track">System design</span>
+            <span class="hub-desc">Move the year from 1990 to 2026 to compare order-of-magnitude latencies across cache, memory, network, SSD, disk, and WAN.</span>
+            <a class="btn hub-action" href="./latency-numbers/" aria-label="Open Latency ladder">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="03 tokenizer and context ai research word-piece subword tokens budget window output reservation chips">
+            <span class="row-num">03</span>
+            <span class="hub-title">Tokenizer and context</span>
+            <span class="hub-track">AI research</span>
+            <span class="hub-desc">Inspect how a toy word-piece tokenizer keeps common words whole, splits long words into readable pieces, and spends your usable input budget.</span>
+            <a class="btn hub-action" href="./tokenizer-context/" aria-label="Open Tokenizer and context">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="04 kv cache and inference memory inference engineering gpu vram hbm weights batch size fp16 fp8 int4 sequences">
+            <span class="row-num">04</span>
+            <span class="hub-title">KV cache and inference memory</span>
+            <span class="hub-track">Inference engineering</span>
+            <span class="hub-desc">Size model weights, KV cache per token, batch footprint, and maximum concurrent sequences on a target GPU.</span>
+            <a class="btn hub-action" href="./inference-memory/" aria-label="Open KV cache and inference memory">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="05 rag chunking and retrieval ai engineering bm25 overlap chunks query lexical ranking">
+            <span class="row-num">05</span>
+            <span class="hub-title">RAG chunking and retrieval</span>
+            <span class="hub-track">AI engineering</span>
+            <span class="hub-desc">Adjust chunk size and word overlap, then watch BM25 rank the resulting passages and highlight matched terms.</span>
+            <a class="btn hub-action" href="./rag-chunking/" aria-label="Open RAG chunking and retrieval">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="06 agent control room ai engineering reliability fallback retries cost permission risk least privilege approvals autonomy">
+            <span class="row-num">06</span>
+            <span class="hub-title">Agent control room</span>
+            <span class="hub-track">AI engineering</span>
+            <span class="hub-desc">Compound step reliability, fallback recovery, retries, expected cost, and a disclosed least-privilege risk rubric.</span>
+            <a class="btn hub-action" href="./agent-control-room/" aria-label="Open Agent control room">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="07 sampling playground ai research temperature top-k top-p nucleus logits softmax entropy next token">
+            <span class="row-num">07</span>
+            <span class="hub-title">Sampling playground</span>
+            <span class="hub-track">AI research</span>
+            <span class="hub-desc">Apply temperature, top-k, and top-p in order on synthetic logits, read the entropy, and draw the next token.</span>
+            <a class="btn hub-action" href="./sampling-playground/" aria-label="Open Sampling playground">Open lab</a>
+          </li>
+          <li class="hub-row" data-search="08 eval confidence ai engineering wilson score interval binomial sample size pass rate baseline uncertainty">
+            <span class="row-num">08</span>
+            <span class="hub-title">Eval confidence</span>
+            <span class="hub-track">AI engineering</span>
+            <span class="hub-desc">Put a Wilson score confidence interval around an eval pass rate and test whether an observed gain clears baseline.</span>
+            <a class="btn hub-action" href="./eval-confidence/" aria-label="Open Eval confidence">Open lab</a>
+          </li>
+        </ol>
+        <p class="hub-empty" id="hubEmpty" hidden>No labs match that query. Clear the search field to list all eight instruments.</p>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method and scope</h2>
+          <p>
+            Every lab on this page is an independent teaching model, not a live hardware benchmark or a production security audit.
+            Each page runs plain JavaScript locally in your browser with zero external scripts and zero network calls after load.
+          </p>
+          <p>
+            Fanout's public lab list is the structural model for this interactive suite. All code, copy, and examples are original and free.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">Back to curriculum</a>
+        <a href="../deck/">Deck</a>
+        <a href="https://github.com/SulthanZahran1/canonical-ai-curriculum">GitHub</a>
+      </div>
+      <span>Every result is calculated on this device. No input leaves the page.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./hub.js"></script>
+</body>
+</html>

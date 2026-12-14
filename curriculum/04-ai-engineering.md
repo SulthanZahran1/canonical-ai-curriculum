@@ -40,7 +40,7 @@ Retrieval quality is an evaluation problem before it is a model problem. If the 
 
 ## Build
 
-Lab: [labs/04-retrieval-eval/README.md](../labs/04-retrieval-eval/README.md)
+Lab: [labs/04-retrieval-eval/README.md](../labs/04-retrieval-eval/README.md) | Interactive companions: [RAG chunking and retrieval](https://labs.zahranm.dev/curriculum/interactive/rag-chunking/), [Agent control room](https://labs.zahranm.dev/curriculum/interactive/agent-control-room/), and [Eval confidence](https://labs.zahranm.dev/curriculum/interactive/eval-confidence/) (in [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/))
 
 Command:
 

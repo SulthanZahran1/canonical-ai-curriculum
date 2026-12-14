@@ -2,7 +2,9 @@
 
 **Five pillars. Twenty lessons. Five labs. One Socratic tutor.**
 
-A free, primary-source path through the systems, inference, training, engineering, and math that production AI teams actually use. Read the source, build the mechanism, explain it back. Everything in this repository runs locally with Python 3.11 and the standard library, with no GPU (graphics processing unit) and no external packages required.
+A free, primary-source path through the systems, inference, training, engineering, and math that production AI teams actually use.
+
+Read the source, build the mechanism, explain it back. The Python lessons, labs, and tutor run locally with Python 3.11 and the standard library, with no GPU and no external packages required. The interactive labs run in the browser with plain JavaScript.
 
 The 14-slide overview lives at [labs.zahranm.dev/curriculum/deck](https://labs.zahranm.dev/curriculum/deck/).
 
@@ -12,11 +14,15 @@ Watch the 27-second tour at [labs.zahranm.dev/curriculum/film.mp4](https://labs.
 
 ## The five pillars
 
-1. **Systems** ([curriculum/01-systems.md](curriculum/01-systems.md)): Distributed systems, storage engines, databases, and site reliability engineering (SRE) from MIT 6.5840, CMU 15-445, and production papers.
-2. **Inference** ([curriculum/02-inference.md](curriculum/02-inference.md)): GPU serving, memory rooflines, key-value (KV) cache capacity, and continuous batching from the JAX Scaling Book, MIT 6.5940, and serving engine papers.
-3. **Research** ([curriculum/03-research.md](curriculum/03-research.md)): Language model pretraining, tokenization, distributed parallelism, and post-training from Stanford CS336 and the Ultra-Scale Playbook.
+1. **System design** ([curriculum/01-systems.md](curriculum/01-systems.md)): Distributed systems, storage engines, databases, and site reliability engineering (SRE) from MIT 6.5840, CMU 15-445, and production papers.
+2. **Inference engineering** ([curriculum/02-inference.md](curriculum/02-inference.md)): GPU serving, memory rooflines, key-value (KV) cache capacity, and continuous batching from the JAX Scaling Book, MIT 6.5940, and serving engine papers.
+3. **AI research** ([curriculum/03-research.md](curriculum/03-research.md)): Language model pretraining, tokenization, distributed parallelism, and post-training from Stanford CS336 and the Ultra-Scale Playbook.
 4. **AI engineering** ([curriculum/04-ai-engineering.md](curriculum/04-ai-engineering.md)): Retrieval-augmented generation (RAG), offline evaluation, context engineering, and tool-using agents grounded in information retrieval fundamentals.
-5. **Math** ([curriculum/05-math.md](curriculum/05-math.md)): Linear algebra, probability, and matrix calculus applied directly to backpropagation and structured paper reading.
+5. **Advanced ML math** ([curriculum/05-math.md](curriculum/05-math.md)): Linear algebra, probability, and matrix calculus applied directly to backpropagation and structured paper reading.
+
+## Fanout alignment
+
+See [docs/fanout-map.md](docs/fanout-map.md) for how these five tracks, twenty lessons, five Python labs, and eight interactive tools map against Fanout's public five-track catalog, plus the honest scope gaps.
 
 ## The lesson sequences
 
@@ -24,21 +30,34 @@ Each pillar breaks down into four focused lessons in [curriculum/lessons/README.
 
 | Pillar | Lessons |
 | --- | --- |
-| Systems | [1.1 RPC and tail latency](curriculum/lessons/01-systems/01-rpc-timeouts-and-tail-latency.md), [1.2 Storage engines](curriculum/lessons/01-systems/02-storage-engines-and-indexes.md), [1.3 Consensus and sharding](curriculum/lessons/01-systems/03-consensus-and-sharding.md), [1.4 Operations and SRE](curriculum/lessons/01-systems/04-operations-and-sre.md) |
-| Inference | [2.1 Roofline and KV cache](curriculum/lessons/02-inference/01-roofline-and-kv-cache.md), [2.2 Batching and PagedAttention](curriculum/lessons/02-inference/02-batching-and-paged-attention.md), [2.3 Kernels and quantization](curriculum/lessons/02-inference/03-kernels-and-quantization.md), [2.4 Parallelism and serving](curriculum/lessons/02-inference/04-parallelism-and-serving.md) |
-| Research | [3.1 Tokenization and transformers](curriculum/lessons/03-research/01-tokenization-and-transformers.md), [3.2 Pretraining and scaling](curriculum/lessons/03-research/02-pretraining-and-scaling.md), [3.3 Post-training and RL](curriculum/lessons/03-research/03-post-training-and-reasoning-rl.md), [3.4 Data and evaluation](curriculum/lessons/03-research/04-data-and-evaluation.md) |
+| System design | [1.1 RPC and tail latency](curriculum/lessons/01-systems/01-rpc-timeouts-and-tail-latency.md), [1.2 Storage engines](curriculum/lessons/01-systems/02-storage-engines-and-indexes.md), [1.3 Consensus and sharding](curriculum/lessons/01-systems/03-consensus-and-sharding.md), [1.4 Operations and SRE](curriculum/lessons/01-systems/04-operations-and-sre.md) |
+| Inference engineering | [2.1 Roofline and KV cache](curriculum/lessons/02-inference/01-roofline-and-kv-cache.md), [2.2 Batching and PagedAttention](curriculum/lessons/02-inference/02-batching-and-paged-attention.md), [2.3 Kernels and quantization](curriculum/lessons/02-inference/03-kernels-and-quantization.md), [2.4 Parallelism and serving](curriculum/lessons/02-inference/04-parallelism-and-serving.md) |
+| AI research | [3.1 Tokenization and transformers](curriculum/lessons/03-research/01-tokenization-and-transformers.md), [3.2 Pretraining and scaling](curriculum/lessons/03-research/02-pretraining-and-scaling.md), [3.3 Post-training and RL](curriculum/lessons/03-research/03-post-training-and-reasoning-rl.md), [3.4 Data and evaluation](curriculum/lessons/03-research/04-data-and-evaluation.md) |
 | AI engineering | [4.1 Retrieval and BM25](curriculum/lessons/04-ai-engineering/01-retrieval-and-bm25.md), [4.2 RAG and context](curriculum/lessons/04-ai-engineering/02-rag-and-context.md), [4.3 Evaluation harness](curriculum/lessons/04-ai-engineering/03-evaluation-harness.md), [4.4 Agents and MCP](curriculum/lessons/04-ai-engineering/04-agents-and-mcp.md) |
-| Math | [5.1 Linear algebra for shapes](curriculum/lessons/05-math/01-linear-algebra-for-shapes.md), [5.2 Probability and losses](curriculum/lessons/05-math/02-probability-and-losses.md), [5.3 Matrix calculus and backprop](curriculum/lessons/05-math/03-matrix-calculus-and-backprop.md), [5.4 Reading papers with math](curriculum/lessons/05-math/04-reading-papers-with-math.md) |
+| Advanced ML math | [5.1 Linear algebra for shapes](curriculum/lessons/05-math/01-linear-algebra-for-shapes.md), [5.2 Probability and losses](curriculum/lessons/05-math/02-probability-and-losses.md), [5.3 Matrix calculus and backprop](curriculum/lessons/05-math/03-matrix-calculus-and-backprop.md), [5.4 Reading papers with math](curriculum/lessons/05-math/04-reading-papers-with-math.md) |
 
 ## The five labs
 
 | Lab | Pillar | What you build | Command |
 | --- | --- | --- | --- |
-| [01-tail-latency](labs/01-tail-latency/README.md) | Systems | Fan-out shard simulator showing tail latency amplification | `make lab-01` |
-| [02-kv-cache](labs/02-kv-cache/README.md) | Inference | KV cache memory sizing and H100 roofline decode calculator | `make lab-02` |
-| [03-tokenizer](labs/03-tokenizer/README.md) | Research | Deterministic byte-pair encoding (BPE) tokenizer with round-trip checks | `make lab-03` |
+| [01-tail-latency](labs/01-tail-latency/README.md) | System design | Fan-out shard simulator showing tail latency amplification | `make lab-01` |
+| [02-kv-cache](labs/02-kv-cache/README.md) | Inference engineering | KV cache memory sizing and H100 roofline decode calculator | `make lab-02` |
+| [03-tokenizer](labs/03-tokenizer/README.md) | AI research | Deterministic byte-pair encoding (BPE) tokenizer with round-trip checks | `make lab-03` |
 | [04-retrieval-eval](labs/04-retrieval-eval/README.md) | AI engineering | Best Matching 25 (BM25) ranker with Recall@k, MRR, and nDCG | `make lab-04` |
-| [05-gradient-check](labs/05-gradient-check/README.md) | Math | Finite-difference gradient checker for a two-layer neural network | `make lab-05` |
+| [05-gradient-check](labs/05-gradient-check/README.md) | Advanced ML math | Finite-difference gradient checker for a two-layer neural network | `make lab-05` |
+
+## Interactive labs
+
+Browse all eight instruments at [labs.zahranm.dev/curriculum/interactive/](https://labs.zahranm.dev/curriculum/interactive/) (or locally via `make site` from [site/interactive/index.html](site/interactive/index.html)). Every result is calculated locally on your device with plain JavaScript and no runtime API calls.
+
+1. [Math decoder](https://labs.zahranm.dev/curriculum/interactive/math-decoder/) (Advanced ML math)
+2. [Latency ladder](https://labs.zahranm.dev/curriculum/interactive/latency-numbers/) (System design)
+3. [Tokenizer and context](https://labs.zahranm.dev/curriculum/interactive/tokenizer-context/) (AI research)
+4. [KV cache and inference memory](https://labs.zahranm.dev/curriculum/interactive/inference-memory/) (Inference engineering)
+5. [RAG chunking and retrieval](https://labs.zahranm.dev/curriculum/interactive/rag-chunking/) (AI engineering)
+6. [Agent control room](https://labs.zahranm.dev/curriculum/interactive/agent-control-room/) (AI engineering)
+7. [Sampling playground](https://labs.zahranm.dev/curriculum/interactive/sampling-playground/) (AI research)
+8. [Eval confidence](https://labs.zahranm.dev/curriculum/interactive/eval-confidence/) (AI engineering)
 
 ## Progression
 

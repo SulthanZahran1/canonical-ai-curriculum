@@ -239,6 +239,23 @@ h2 {
   color: var(--muted);
 }
 
+.section-footnote {
+  margin-top: 16px;
+}
+
+.section-footnote a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: #b4b4bb;
+  text-underline-offset: 4px;
+  transition: color 140ms var(--ease), text-decoration-color 140ms var(--ease);
+}
+
+.section-footnote a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 /* --- Numbered Rows --- */
 
 .row-list {
@@ -269,6 +286,23 @@ h2 {
   font-weight: 500;
   font-size: 15px;
   color: var(--ink);
+}
+
+.row-title a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #b4b4bb;
+  text-underline-offset: 4px;
+  transition: color 140ms var(--ease), text-decoration-color 140ms var(--ease);
+}
+
+.row-title a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.section-cta {
+  margin-top: 24px;
 }
 
 .row-desc {

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KV cache and inference memory - Interactive labs</title>
+  <meta name="description" content="Calculate model weight memory, KV cache per token, batch footprint, overhead, and max concurrent sequences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 04 · Inference engineering</p>
+        <h1>KV cache and inference memory</h1>
+        <p class="lead">Weights set the fixed floor; context length and concurrent sequences drive KV cache growth until GPU memory runs out.</p>
+        <p class="lab-meta-line">Planning estimate · binary GiB (1024^3 bytes) · ignores activations, fragmentation, and allocator slack</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Hardware and model parameters</h2>
+            <div class="action-row" id="presetButtons" aria-label="Model presets"></div>
+
+            <div class="control-grid">
+              <div class="field">
+                <label for="gpuGiB">GPU memory (GiB)</label>
+                <input id="gpuGiB" type="number" min="4" max="2048" step="4" value="80" />
+              </div>
+              <div class="field">
+                <label for="paramsBillions">Parameters (billions)</label>
+                <input id="paramsBillions" type="number" min="0.5" max="1000" step="0.5" value="8" />
+              </div>
+              <div class="field">
+                <label for="layers">Layers</label>
+                <input id="layers" type="number" min="1" max="256" step="1" value="32" />
+              </div>
+              <div class="field">
+                <label for="kvHeads">KV heads</label>
+                <input id="kvHeads" type="number" min="1" max="128" step="1" value="8" />
+              </div>
+              <div class="field">
+                <label for="headDim">Head dimension</label>
+                <input id="headDim" type="number" min="16" max="512" step="16" value="128" />
+              </div>
+              <div class="field">
+                <label for="bytesPerValue">Bytes per value</label>
+                <select id="bytesPerValue">
+                  <option value="2" selected>FP16 (2 bytes)</option>
+                  <option value="1">FP8 (1 byte)</option>
+                  <option value="0.5">INT4 (0.5 bytes)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contextTokens">Context tokens</label>
+                <input id="contextTokens" type="number" min="128" max="262144" step="512" value="8192" />
+              </div>
+              <div class="field">
+                <label for="sequences">Concurrent sequences</label>
+                <input id="sequences" type="number" min="1" max="512" step="1" value="16" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="overheadPct">Runtime overhead percent</label>
+                <output id="overheadOut" for="overheadPct">10%</output>
+              </div>
+              <input id="overheadPct" type="range" min="0" max="40" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Memory breakdown</h2>
+            <div class="verdict-band" id="fitVerdict"></div>
+
+            <div class="meter-block">
+              <div class="field-head">
+                <span class="stat-label">GPU capacity used</span>
+                <output id="gpuUtilOut">0.0%</output>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gpuProgress">
+                <div class="meter-fill" id="gpuFill"></div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Weight memory</span>
+                <span class="stat-value" id="outWeights">0 GiB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">KV bytes per token</span>
+                <span class="stat-value" id="outKvPerTok">0 KiB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">KV memory (batch)</span>
+                <span class="stat-value" id="outKvBatch">0 GiB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Runtime overhead</span>
+                <span class="stat-value" id="outOverhead">0 GiB</span>
+              </div>
+              <div class="stat-box" id="totalBox">
+                <span class="stat-label">Total memory</span>
+                <span class="stat-value" id="outTotal">0 GiB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Max concurrent sequences</span>
+                <span class="stat-value" id="outMaxSeq">0</span>
+              </div>
+            </div>
+
+            <div class="bar-list" id="memoryBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            This is a planning estimate that ignores activations, KV allocator fragmentation, CUDA graphs, communication buffers, and allocator slack.
+          </p>
+          <pre class="formula-box">weights = params_billions * 1e9 * bytes_per_value
+kv_per_token = 2 * layers * kv_heads * head_dim * bytes_per_value
+kv_batch = kv_per_token * context_tokens * concurrent_sequences
+runtime_overhead = (weights + kv_batch) * (overhead_pct / 100)
+total_memory = weights + kv_batch + runtime_overhead</pre>
+          <p>
+            All GiB values divide raw bytes by 1024^3. Notice that weights and KV cache here share the selected bytes-per-value setting; production engines sometimes quantize weights and KV cache independently.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

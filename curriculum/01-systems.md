@@ -1,4 +1,4 @@
-# Pillar 1: Systems
+# Pillar 1: System design
 
 ## Why this exists
 
@@ -46,7 +46,7 @@ When a single user request fans out to `N` independent shards and waits for all 
 
 ## Build
 
-Lab: [labs/01-tail-latency/README.md](../labs/01-tail-latency/README.md)
+Lab: [labs/01-tail-latency/README.md](../labs/01-tail-latency/README.md) | Interactive companion: [Latency ladder](https://labs.zahranm.dev/curriculum/interactive/latency-numbers/) (in [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/))
 
 Command:
 

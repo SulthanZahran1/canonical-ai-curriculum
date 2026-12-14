@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent control room - Interactive labs</title>
+  <meta name="description" content="Model sequential agent reliability, fallback recovery, bounded retries, expected cost, and a disclosed least-privilege risk rubric." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 06 · AI engineering</p>
+        <h1>Agent control room</h1>
+        <p class="lead">Inspect how step reliability, fallback models, bounded retries, tool permissions, and retention interact before shipping an agent.</p>
+        <p class="lab-meta-line">Independent-step model · transparent planning rubric, not a calibrated security probability</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Workflow and permission controls</h2>
+            <div class="control-grid">
+              <div class="field">
+                <label for="steps">Workflow steps</label>
+                <input id="steps" type="number" min="1" max="50" step="1" value="5" />
+              </div>
+              <div class="field">
+                <label for="retries">Workflow retries</label>
+                <input id="retries" type="number" min="0" max="5" step="1" value="1" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="primarySuccess">Primary step success</label>
+                  <output id="primaryOut" for="primarySuccess">96%</output>
+                </div>
+                <input id="primarySuccess" type="range" min="0" max="100" step="1" value="96" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="fallbackRecovery">Fallback recovery</label>
+                  <output id="fallbackOut" for="fallbackRecovery">85%</output>
+                </div>
+                <input id="fallbackRecovery" type="range" min="0" max="100" step="1" value="85" />
+              </div>
+              <div class="field">
+                <label for="allowedTools">Allowed tools</label>
+                <input id="allowedTools" type="number" min="0" max="50" step="1" value="5" />
+              </div>
+              <div class="field">
+                <label for="sensitiveTools">Sensitive tools</label>
+                <input id="sensitiveTools" type="number" min="0" max="50" step="1" value="2" />
+              </div>
+              <div class="field">
+                <label for="approvalGated">Approval-gated sensitive tools</label>
+                <input id="approvalGated" type="number" min="0" max="50" step="1" value="1" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="autonomy">Autonomy level (1-5)</label>
+                  <output id="autonomyOut" for="autonomy">4</output>
+                </div>
+                <input id="autonomy" type="range" min="1" max="5" step="1" value="4" />
+              </div>
+              <div class="field">
+                <label for="retentionDays">Memory retention (days)</label>
+                <input id="retentionDays" type="number" min="0" max="3650" step="1" value="30" />
+              </div>
+              <div class="field">
+                <label for="primaryCents">Primary call cost (cents)</label>
+                <input id="primaryCents" type="number" min="0" max="10000" step="0.5" value="2" />
+              </div>
+              <div class="field">
+                <label for="fallbackCents">Fallback call cost (cents)</label>
+                <input id="fallbackCents" type="number" min="0" max="10000" step="0.5" value="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Reliability, cost, and risk profile</h2>
+            <div class="verdict-band" id="summaryBand"></div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Per-step success</span>
+                <span class="stat-value" id="outStepSuccess">0.00%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Single-attempt completion</span>
+                <span class="stat-value" id="outAttempt">0.00%</span>
+              </div>
+              <div class="stat-box is-accent">
+                <span class="stat-label">Completion after retries</span>
+                <span class="stat-value" id="outCompletion">0.00%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Expected attempts</span>
+                <span class="stat-value" id="outAttempts">1.000</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Expected workflow cost</span>
+                <span class="stat-value" id="outCost">0.00 cents</span>
+              </div>
+              <div class="stat-box" id="riskBox">
+                <span class="stat-label">Permission risk index</span>
+                <span class="stat-value" id="outRisk">0.0 / 100</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Sensitive approval coverage</span>
+                <span class="stat-value" id="outApproval">100%</span>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="field-head">
+                <span class="stat-label">Permission risk rubric (0 to 100)</span>
+                <output id="riskMeterLabel">0.0 / 100</output>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="riskProgress">
+                <div class="meter-fill" id="riskFill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Disclosed formulas</h2>
+          <pre class="formula-box">step = primary + (1 - primary) * fallback
+attempt = step ^ steps
+completion = 1 - (1 - attempt) ^ (retries + 1)
+expected_attempts = (1 - (1 - attempt) ^ (retries + 1)) / attempt   (retries + 1 if attempt == 0)
+cost_per_attempt = steps * (primary_cents + (1 - primary) * fallback_cents)
+expected_cost = expected_attempts * cost_per_attempt
+risk = 100 * clamp(
+  0.55 * (sensitive / allowed) +
+  0.25 * (1 - approvals / sensitive) +
+  0.15 * (autonomy / 5) +
+  0.05 * min(1, log10(days + 1) / 3),
+  0, 1
+)</pre>
+          <p>
+            The permission risk index is a transparent planning rubric for comparing designs, not a security certification or breach probability. Division by zero is guarded when allowed tools, sensitive tools, or single-attempt completion equal zero.
+          </p>
+
+          <h2>What this model does not know</h2>
+          <ul>
+            <li>Correlated failures: in production, a bad prompt, outage, or schema change often breaks retries at the exact same step instead of failing independently.</li>
+            <li>Partial side effects: retrying a full workflow after step 4 fails can duplicate writes unless every external tool is idempotent.</li>
+            <li>Prompt injection and data sensitivity: two sensitive tools with equal count can carry completely different blast radii depending on scope and credentials.</li>
+            <li>Latency budgets: bounded retries multiply worst-case wall-clock latency even when expected attempts stay close to 1.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

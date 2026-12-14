@@ -1,4 +1,4 @@
-# Pillar 3: Research
+# Pillar 3: AI research
 
 ## Why this exists
 
@@ -42,7 +42,7 @@ A language model never reads letters or words directly; it reads integers produc
 
 ## Build
 
-Lab: [labs/03-tokenizer/README.md](../labs/03-tokenizer/README.md)
+Lab: [labs/03-tokenizer/README.md](../labs/03-tokenizer/README.md) | Interactive companions: [Tokenizer and context](https://labs.zahranm.dev/curriculum/interactive/tokenizer-context/) and [Sampling playground](https://labs.zahranm.dev/curriculum/interactive/sampling-playground/) (in [Interactive labs](https://labs.zahranm.dev/curriculum/interactive/))
 
 Command:
 

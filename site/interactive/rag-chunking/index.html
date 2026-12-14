@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAG chunking and retrieval - Interactive labs</title>
+  <meta name="description" content="Explore word chunking, overlap, and BM25 lexical ranking with highlighted query terms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 05 · AI engineering</p>
+        <h1>RAG chunking and retrieval</h1>
+        <p class="lead">Change chunk size, word overlap, and the query to see which passages BM25 ranks first and where boundaries split ideas.</p>
+        <p class="lab-meta-line">Lexical teaching model. No embeddings. BM25 with k1 = 1.2 and b = 0.75.</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Chunking and query controls</h2>
+            <div class="field">
+              <label for="queryInput">Query</label>
+              <input id="queryInput" type="text" autocomplete="off" />
+            </div>
+
+            <div class="control-grid">
+              <div class="field">
+                <div class="field-head">
+                  <label for="chunkSize">Words per chunk</label>
+                  <output id="chunkSizeOut" for="chunkSize">28</output>
+                </div>
+                <input id="chunkSize" type="range" min="10" max="80" step="2" value="28" />
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="overlapWords">Overlap (words)</label>
+                  <output id="overlapOut" for="overlapWords">6</output>
+                </div>
+                <input id="overlapWords" type="range" min="0" max="40" step="1" value="6" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="topK">Top-k passages to show</label>
+              <select id="topK">
+                <option value="1">Top 1</option>
+                <option value="2">Top 2</option>
+                <option value="3" selected>Top 3</option>
+                <option value="4">Top 4</option>
+                <option value="5">Top 5</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sourceText">Source passage</label>
+              <textarea id="sourceText" rows="8"></textarea>
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Ranked retrieval output</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Chunk count</span>
+                <span class="stat-value" id="statChunks">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Repeated words</span>
+                <span class="stat-value" id="statRepeated">0</span>
+              </div>
+              <div class="stat-box is-accent">
+                <span class="stat-label">Top chunk</span>
+                <span class="stat-value" id="statTopChunk">None</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-legend" id="topHeading">Top 3 ranked chunks</span>
+              <div class="chunk-list" id="topChunksList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            Lexical teaching model. No embeddings, no stemming, and no neural reranker. Words are split on whitespace, then lowercased alphanumeric tokens are scored with Okapi BM25.
+          </p>
+          <pre class="formula-box">step = max(1, words_per_chunk - min(overlap, words_per_chunk - 1))
+IDF(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5))
+BM25(d, q) = sum_{t in q} IDF(t) * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * |d| / avgdl))
+k1 = 1.2, b = 0.75</pre>
+          <p>
+            For labeled evaluation metrics (Recall@k, MRR, and nDCG@k) over a multi-document benchmark, run Python Lab 04 (<code>make lab-04</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

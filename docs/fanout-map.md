@@ -1,0 +1,38 @@
+# Fanout alignment map
+
+This map is a navigation aid, not a claim of equivalence.
+
+A free, primary-source path through the same five tracks as Fanout, with our own lessons, Python labs, and interactive tools. Fanout's public lab list is the model for the interactive section; no paid Fanout content is copied.
+
+## Public five-track comparison
+
+Public overview index: [fanout.sh/courses](https://fanout.sh/courses)
+
+| Fanout track (public overview) | Public Fanout counts | Where this repo covers it | Repo Python lab | Repo interactive tools | Honest gaps |
+| --- | --- | --- | --- | --- | --- |
+| [AI research](https://fanout.sh/ai/overview) | 12 modules / 108 lessons | [curriculum/03-research.md](../curriculum/03-research.md) and 4 lessons in `curriculum/lessons/03-research/` | [03-tokenizer](../labs/03-tokenizer/README.md) (`make lab-03`) | [Tokenizer and context](../site/interactive/tokenizer-context/index.html), [Sampling playground](../site/interactive/sampling-playground/index.html) | 4 lessons vs 108 paid lessons; no bundled GPU training walkthroughs, diffusion modules, or full RL training harness beyond external Stanford CS336 and Ultra-Scale Playbook links. |
+| [System design](https://fanout.sh/system/overview) | 18 modules / 200 lessons | [curriculum/01-systems.md](../curriculum/01-systems.md) and 4 lessons in `curriculum/lessons/01-systems/` | [01-tail-latency](../labs/01-tail-latency/README.md) (`make lab-01`) | [Latency ladder](../site/interactive/latency-numbers/index.html) | 4 lessons vs 200 paid lessons; relies on external MIT 6.5840, CMU 15-445, DDIA, and production papers instead of 18 written interview case-study modules. |
+| [Advanced ML math](https://fanout.sh/ml-math/overview) | 12 modules / 301 topics | [curriculum/05-math.md](../curriculum/05-math.md) and 4 lessons in `curriculum/lessons/05-math/` | [05-gradient-check](../labs/05-gradient-check/README.md) (`make lab-05`) | [Math decoder](../site/interactive/math-decoder/index.html) | 4 lessons and 52 plain-text symbols vs 301 interactive math topics; no built-in proof checker, matrix factorization visualizer, or interactive gradient-descent surface lab yet. |
+| [Inference engineering](https://fanout.sh/inference-eng) | 32 modules / 226 lessons | [curriculum/02-inference.md](../curriculum/02-inference.md) and 4 lessons in `curriculum/lessons/02-inference/` | [02-kv-cache](../labs/02-kv-cache/README.md) (`make lab-02`) | [KV cache and inference memory](../site/interactive/inference-memory/index.html) | 4 lessons vs 226 paid lessons; covers rooflines, KV cache, PagedAttention, quantization, and parallelism through primary papers and reference repos rather than 32 step-by-step serving modules. |
+| [AI engineering](https://fanout.sh/ai-engineering/overview) | 9 modules / 43 lessons | [curriculum/04-ai-engineering.md](../curriculum/04-ai-engineering.md) and 4 lessons in `curriculum/lessons/04-ai-engineering/` | [04-retrieval-eval](../labs/04-retrieval-eval/README.md) (`make lab-04`) | [RAG chunking and retrieval](../site/interactive/rag-chunking/index.html), [Agent control room](../site/interactive/agent-control-room/index.html), [Eval confidence](../site/interactive/eval-confidence/index.html) | 4 lessons vs 43 paid lessons; lexical BM25 only in the browser and Python lab (no dense embedding index, reranker, or live MCP server harness in-repo). |
+
+## Public interactive lab mapping
+
+Public labs index: [fanout.sh/labs](https://fanout.sh/labs)
+
+| # | Our interactive lab | Local path | Hosted URL | Public Fanout model page | Scope differences |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Math decoder | `site/interactive/math-decoder/` | `https://labs.zahranm.dev/curriculum/interactive/math-decoder/` | [fanout.sh/labs/math-decoder](https://fanout.sh/labs/math-decoder) | 52 plain-text entries across 10 groups; no KaTeX/MathJax rendering or multi-meaning deep modals. |
+| 02 | Latency ladder | `site/interactive/latency-numbers/` | `https://labs.zahranm.dev/curriculum/interactive/latency-numbers/` | [fanout.sh/labs/latency-numbers](https://fanout.sh/labs/latency-numbers) | 14 operations interpolated log-linearly from 1990 to 2026 with log-scale bars and table; rough teaching anchors rather than hardware-family curves. |
+| 03 | Tokenizer and context | `site/interactive/tokenizer-context/` | `https://labs.zahranm.dev/curriculum/interactive/tokenizer-context/` | [fanout.sh/labs/tokenizer-context](https://fanout.sh/labs/tokenizer-context) | Toy word-piece tokenizer (common words stay whole; long words split at common affixes and vowel/consonant boundaries with leading spaces attached); demonstrates the subword mechanism rather than matching an OpenAI or Llama vocabulary. |
+| 04 | KV cache and inference memory | `site/interactive/inference-memory/` | `https://labs.zahranm.dev/curriculum/interactive/inference-memory/` | [fanout.sh/labs/kv-cache](https://fanout.sh/labs/kv-cache) | Includes weight memory, KV per token, batch KV memory, runtime overhead %, and max concurrent sequences. Note: `fanout.sh/labs/inference-memory` returns 404; Fanout's public KV cache tool is hosted at `/labs/kv-cache`. |
+| 05 | RAG chunking and retrieval | `site/interactive/rag-chunking/` | `https://labs.zahranm.dev/curriculum/interactive/rag-chunking/` | [fanout.sh/labs/rag-chunking](https://fanout.sh/labs/rag-chunking) | Pure lexical BM25 (`k1 = 1.2`, `b = 0.75`) over lowercased word tokens with top-k selector and original sample prose. |
+| 06 | Agent control room | `site/interactive/agent-control-room/` | `https://labs.zahranm.dev/curriculum/interactive/agent-control-room/` | [fanout.sh/labs/agent-control-room](https://fanout.sh/labs/agent-control-room) | Discloses exact independent-step reliability, expected cost, and 0-100 permission risk rubric formulas plus explicit model blind spots. |
+| 07 | Sampling playground | `site/interactive/sampling-playground/` | `https://labs.zahranm.dev/curriculum/interactive/sampling-playground/` | [fanout.sh/labs/sampling-playground](https://fanout.sh/labs/sampling-playground) | Six synthetic candidate tokens; strict temperature -> top-k -> top-p -> renormalize order with Shannon entropy and random next-token draw. |
+| 08 | Eval confidence | `site/interactive/eval-confidence/` | `https://labs.zahranm.dev/curriculum/interactive/eval-confidence/` | [fanout.sh/labs/eval-confidence](https://fanout.sh/labs/eval-confidence) | Wilson score confidence interval (90/95/99%) with interval bar and baseline marker; does not compute paired tests or power analysis. |
+
+## Honest gaps beyond the five tracks
+
+- **Catalog breadth:** Fanout's public `/courses` page also previews upcoming tracks (Build a robot arm, Reinforcement learning, Pre- and post-training, Diffusion models, LLM finetuning, Open robotics, Agents and harness, FDE for AI, and AI hacking and safety). This repository focuses on the five core tracks and links primary university courses for deeper study.
+- **Additional public labs not replicated here:** Fanout's `/labs` index lists extra public tools (such as Gradient Descent, Fanout Scale, Timeout Architect, PDF-to-RAG Readiness Scan, Model Router and Pareto Explorer, Back-of-the-Envelope, Memory Workbench, and How AI Remembers). This repo covers tail fan-out in Python (`make lab-01`) and gradient checking in Python (`make lab-05`) rather than duplicating every browser tool.
+- **Self-directed depth:** Reaching production competence from this repository requires doing the linked primary university labs (MIT 6.5840, CMU 15-445, Stanford CS336) and capstones in [curriculum/06-capstones.md](../curriculum/06-capstones.md), not only reading the 20 lessons or running the browser instruments.

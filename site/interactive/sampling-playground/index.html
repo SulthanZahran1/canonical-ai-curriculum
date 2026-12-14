@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sampling playground - Interactive labs</title>
+  <meta name="description" content="Explore temperature scaling, top-k truncation, top-p nucleus filtering, entropy, and next-token draws on synthetic logits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 07 · AI research</p>
+        <h1>Sampling playground</h1>
+        <p class="lead">Temperature reshapes the probability curve; top-k and top-p prune the tail before renormalizing what survives.</p>
+        <p class="lab-meta-line">Synthetic logits · real softmax, top-k, top-p, and Shannon entropy math</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Sampling controls</h2>
+            <p class="prompt-sentence">
+              <span id="promptPrefix"></span>
+              <span class="prompt-token" id="sampledToken">quantize</span>.
+            </p>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="sampleBtn">Sample next token</button>
+              <output id="lastDrawOut" aria-live="polite">No draw yet. Click Sample next token.</output>
+            </div>
+
+            <div class="control-stack">
+              <div class="field">
+                <div class="field-head">
+                  <label for="tempRange">Temperature</label>
+                  <output id="tempOut" for="tempRange">0.90</output>
+                </div>
+                <input id="tempRange" type="range" min="0.1" max="2.5" step="0.05" value="0.9" />
+                <p class="field-hint">Below 1.0 sharpens the leading candidate; above 1.0 flattens logits toward uniform.</p>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="topKRange">Top-k</label>
+                  <output id="topKOut" for="topKRange">5</output>
+                </div>
+                <input id="topKRange" type="range" min="1" max="6" step="1" value="5" />
+                <p class="field-hint">Keeps at most k highest-probability candidates.</p>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="topPRange">Top-p (nucleus)</label>
+                  <output id="topPOut" for="topPRange">0.90</output>
+                </div>
+                <input id="topPRange" type="range" min="0.1" max="1.0" step="0.05" value="0.9" />
+                <p class="field-hint">Keeps the smallest ranked prefix whose temperature-scaled mass reaches p.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Renormalized distribution</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Candidates kept</span>
+                <span class="stat-value" id="statKept">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Candidates removed</span>
+                <span class="stat-value" id="statRemoved">0</span>
+              </div>
+              <div class="stat-box is-accent">
+                <span class="stat-label">Entropy</span>
+                <span class="stat-value" id="statEntropy">0.00 bits</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Most likely</span>
+                <span class="stat-value" id="statTopToken">-</span>
+              </div>
+            </div>
+
+            <div class="bar-list" id="distBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            The six candidate tokens use fixed synthetic logits (not a live language model). Filtering order is strictly temperature scaling, then top-k truncation, then top-p nucleus pruning, followed by renormalization of surviving probabilities to 100%.
+          </p>
+          <pre class="formula-box">p_temp(i) = softmax(logit_i / temperature)
+keep_topk = rank(i) &lt; top_k
+keep_topp = smallest prefix of keep_topk with cumulative p_temp &gt;= top_p (min 1)
+p_final(i) = p_temp(i) / sum_{j kept} p_temp(j)
+H = -sum_{i kept} p_final(i) * log2(p_final(i))</pre>
+          <p>
+            <code>Math.random()</code> is used only when you click <strong>Sample next token</strong> to draw from the deterministic distribution.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

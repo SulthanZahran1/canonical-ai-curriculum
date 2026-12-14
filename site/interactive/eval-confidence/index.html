@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eval confidence - Interactive labs</title>
+  <meta name="description" content="Compute Wilson score confidence intervals for binary evaluation pass rates and compare against a baseline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 08 · AI engineering</p>
+        <h1>Eval confidence</h1>
+        <p class="lead">Put a Wilson score confidence interval around a pass rate to see whether an observed improvement clears your baseline.</p>
+        <p class="lab-meta-line">Binomial teaching model, not a power analysis · Wilson score interval</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument instrument-split">
+          <div class="surface-card">
+            <h2 class="surface-title">Eval controls</h2>
+            <div class="control-stack">
+              <div class="field">
+                <label for="examplesInput">Examples (n)</label>
+                <input id="examplesInput" type="number" min="1" max="100000" step="10" value="200" />
+                <p class="field-hint">More independent pass/fail examples narrow the Wilson score interval.</p>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="observedRate">Observed pass rate</label>
+                  <output id="observedOut" for="observedRate">80%</output>
+                </div>
+                <input id="observedRate" type="range" min="0" max="100" step="1" value="80" />
+                <p class="field-hint" id="passesHint">160 passes of 200 examples.</p>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="baselineRate">Baseline pass rate</label>
+                  <output id="baselineOut" for="baselineRate">70%</output>
+                </div>
+                <input id="baselineRate" type="range" min="0" max="100" step="1" value="70" />
+              </div>
+
+              <fieldset class="control-fieldset">
+                <legend class="field-legend">Confidence level</legend>
+                <div class="choice-row">
+                  <label class="choice-label">
+                    <input type="radio" name="confidenceLevel" value="90" />
+                    <span>90%</span>
+                  </label>
+                  <label class="choice-label">
+                    <input type="radio" name="confidenceLevel" value="95" checked />
+                    <span>95%</span>
+                  </label>
+                  <label class="choice-label">
+                    <input type="radio" name="confidenceLevel" value="99" />
+                    <span>99%</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="surface-card" aria-live="polite">
+            <h2 class="surface-title">Confidence interval</h2>
+            <div class="verdict-band" id="evalVerdict"></div>
+
+            <div class="interval-chart">
+              <div class="interval-track" aria-label="Confidence interval bar from 0 to 100 percent">
+                <div class="interval-range" id="intervalRange"></div>
+                <div class="interval-point" id="intervalObserved" title="Observed pass rate"></div>
+                <div class="interval-baseline" id="intervalBaseline" title="Baseline pass rate"></div>
+              </div>
+              <div class="interval-axis">
+                <span>0%</span>
+                <span id="intervalSpanText">73.9% to 85.0%</span>
+                <span>100%</span>
+              </div>
+              <div class="interval-legend">
+                <span><span class="legend-swatch is-accent"></span>Observed and Wilson interval</span>
+                <span><span class="legend-swatch is-ink"></span>Baseline marker</span>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-label">Observed</span>
+                <span class="stat-value" id="outObserved">80.0%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Lower bound</span>
+                <span class="stat-value" id="outLower">73.9%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Upper bound</span>
+                <span class="stat-value" id="outUpper">85.0%</span>
+              </div>
+              <div class="stat-box" id="deltaBox">
+                <span class="stat-label">Baseline delta</span>
+                <span class="stat-value" id="outDelta">+10.0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            This is a binomial teaching model, not a formal power analysis or paired hypothesis test. It converts the observed pass rate into an integer number of passes out of <code>n</code> independent trials and computes the Wilson score interval.
+          </p>
+          <pre class="formula-box">p = round(n * observed_rate) / n
+denom = 1 + z^2 / n
+center = (p + z^2 / (2n)) / denom
+half = (z * sqrt(p(1 - p) / n + z^2 / (4n^2))) / denom
+interval = [center - half, center + half]
+clears_interval = lower_bound &gt; baseline</pre>
+          <p>
+            When comparing two models on the exact same test set, paired tests (such as McNemar's test or paired bootstrap) are tighter because they account for shared question difficulty.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>

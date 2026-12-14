@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Math decoder - Interactive labs</title>
+  <meta name="description" content="Searchable plain-text notation reference across ML math, transformers, and GPU inference." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg" />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../interactive.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="wrap lab-header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/mark.svg" alt="" width="24" height="24" />
+        <span>canonical-ai-curriculum</span>
+      </a>
+      <nav class="lab-nav" aria-label="Lab navigation">
+        <a href="../">Interactive labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lab-hero">
+      <div class="wrap">
+        <p class="kicker">Lab 01 · Advanced ML math</p>
+        <h1>Math decoder</h1>
+        <p class="lead">Search a symbol, name, or meaning, then expand any row to read a plain-English definition and a concrete example.</p>
+        <p class="lab-meta-line">Plain-text notation library · 52 entries across 10 groups · no external math runtime</p>
+      </div>
+    </section>
+
+    <section class="instrument-section">
+      <div class="wrap">
+        <div class="instrument">
+          <div class="control-grid">
+            <div class="field">
+              <label for="symbolSearch">Search symbol, name, or meaning</label>
+              <input
+                id="symbolSearch"
+                type="search"
+                placeholder="Try softmax, KV, grad, entropy, transpose, GQA..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="groupSelect">Filter by group</label>
+              <select id="groupSelect">
+                <option value="All">All groups</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <output id="matchCount" for="symbolSearch groupSelect" aria-live="polite">52 of 52 entries</output>
+            <button type="button" class="btn" id="expandAllBtn">Expand visible</button>
+            <button type="button" class="btn" id="collapseAllBtn">Collapse all</button>
+          </div>
+
+          <div id="decoderResults" class="control-stack" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section">
+      <div class="wrap">
+        <div class="method-note">
+          <h2>Method</h2>
+          <p>
+            Every symbol is written in plain ASCII-friendly notation so the page works without MathJax, KaTeX, or extra font downloads.
+            Matching checks symbol text, name, plain-English meaning, group, and example locally in memory.
+          </p>
+          <p>
+            This reference covers the notation used across the five tracks in this curriculum. It is a study aid rather than a formal proof dictionary.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-links">
+        <a href="../">All interactive labs</a>
+        <a href="../../">Back to curriculum</a>
+      </div>
+      <span>Calculated locally on this device.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>
