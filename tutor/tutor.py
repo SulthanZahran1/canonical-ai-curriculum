@@ -69,10 +69,15 @@ def load_progress(
     progress_path: pathlib.Path, curriculum: dict[str, Any]
 ) -> dict[str, Any]:
     base = empty_progress(curriculum)
-    if not progress_path.exists():
+    if not progress_path.exists() or progress_path.stat().st_size == 0:
         return base
     with progress_path.open("r", encoding="utf-8") as fh:
-        stored = json.load(fh)
+        try:
+            stored = json.load(fh)
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                f"Invalid progress JSON at {progress_path}: {exc}"
+            ) from exc
     stored_mods = stored.get("modules", {})
     for mod in curriculum["modules"]:
         mid = mod["id"]

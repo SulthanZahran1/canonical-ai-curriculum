@@ -120,6 +120,12 @@ class TestTutorCLI(unittest.TestCase):
         self.assertEqual(entry["level"], 4)
         self.assertEqual(entry["next_review"], "2026-05-31")
 
+    def test_empty_progress_file_is_treated_as_fresh(self) -> None:
+        self.progress_path.write_text("", encoding="utf-8")
+        rc, out, err = self.run_cli("status")
+        self.assertEqual(rc, 0, err)
+        self.assertIn("0%", out)
+
     def test_invalid_levels_rejected(self) -> None:
         for bad in ("-1", "6"):
             rc, _, err = self.run_cli("log", "systems-tail", bad)
