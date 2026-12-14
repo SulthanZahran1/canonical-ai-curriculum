@@ -126,6 +126,12 @@ class TestTutorCLI(unittest.TestCase):
         self.assertEqual(rc, 0, err)
         self.assertIn("0%", out)
 
+    def test_invalid_progress_json_reports_error(self) -> None:
+        self.progress_path.write_text("{not json", encoding="utf-8")
+        rc, _, err = self.run_cli("status")
+        self.assertEqual(rc, 2)
+        self.assertIn("Invalid progress JSON", err)
+
     def test_invalid_levels_rejected(self) -> None:
         for bad in ("-1", "6"):
             rc, _, err = self.run_cli("log", "systems-tail", bad)

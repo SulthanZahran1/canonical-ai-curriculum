@@ -488,7 +488,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     curriculum = load_curriculum()
     progress_path = resolve_progress_path(args.progress)
-    progress = load_progress(progress_path, curriculum)
+    try:
+        progress = load_progress(progress_path, curriculum)
+    except (OSError, ValueError) as exc:
+        print(f"Could not read progress: {exc}", file=sys.stderr)
+        return 2
 
     if args.command == "status":
         return cmd_status(curriculum, progress, args)
